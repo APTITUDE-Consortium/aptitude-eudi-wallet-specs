@@ -1,0 +1,22 @@
+{
+  "docType": "org.example.aptitude.biometric-profile.1",
+  "nameSpaces": {
+    "org.iso.23220.1": {
+      "family_name": "Durand",
+      "given_name": "Camille",
+      "document_number": "BPA-8JK5-P7MV-3N4Q",
+      "issue_date": "2026-09-03",
+      "expiry_date": "2026-10-02",
+      "issuing_authority_unicode": "Example Issuer SAS"
+    },
+    "org.example.aptitude.biometric-profile.1": {
+      "biometric_reference": {
+        "modality": "face",
+        "verification_mode": "one_to_one",
+        "reference_type": "facial_portrait",
+        "image_format": "image/jp2",
+        "payload": "AAAADGpQICANCocKAAAAFGZ0eXBqcDIgAAAAAGpwMiAAAAAtanAyaAAAABZpaGRyAAAAIAAAACAAAQcHAAAAAAAPY29scgEAAAAAABEAAAOFanAyY/9P/1EAKQAAAAAAIAAAACAAAAAAAAAAAAAAACAAAAAgAAAAAAAAAAAAAQcBAf9SAAwAAAABAAUEBAAB/1wAE0BASEhQSEhQSEhQSEhQSEhQ/5AACgAAAAADKwAB/5PPtAgC38HzgoPnBR+AEAgfCD8Er8PqBIfUCx+AMAVz0j8KJKWOfw4gvl6dS8/ASn4Ck/MVDJy02NkN182y5sONAjtgQ9j5F0vETOoZbyq645nUBs7yP0rLQJsbGFNjbxo7oKNx9f9W3pgYSoa0d3ffmkX5pM/NKDhWuH1AYZaS+3WBsX8QPypYrGZgDnmWD+zFsO2PcoK42mwEPTxDUyTE2lcvzx/M+nSWLwqcX4ZjesQ/JDY6YjIVOJ0N05GwCia1OnDa6yUSfkyrs2KmbC38DfgUOGWiaNcH52F2sN5atiigod9nNj/gXZUtn9G7o4wBALAeE3OICpb3CNFvHu88d8DdWhNxjAJb/TS17tKzRjiMoGPrBYoUfYYTMYz1WNabIwD+yK8XsVLeEsiMIVLk86WS4JIoDlJ2fJB4FLeSZ4Ln67sER3+wiuv7afYnxp6vD8/Cp5+FXR+DaIlzROcAO8N56oORP2149Dr5XIlbdBq2z0TEU+fWMXx3oGGGsdvUeBECZbI8jNjF8XXSw0aAJHKXUGc9VDfLExJDtch3zEcTXCEq4pkrUdGBHXUxcC57x8DpyNSdG9U9/BpoV6Y6phaRoISFLmHLsPDM7TTX3DysnCzIWVzxEAMVvqtGNNILsQod+o/uWmJomQYHV8rOPtIpCim0I13m0AKUYzlq5IGPR4g2yyWfdDKhnfexX1zBf3JuFdh21d6jRD2SFW6A2Wlawpus/PlgbJKBvQcBDfJG7zm78mAhFKTtHXudMGdLg3fL89uPACeGokyQ1s9EBu59vY41FicWsuo8zrRkK9Z8SV/x9d9dUhJw5v37ZQx8wtuYoKD6MP5obKUIG/dCaoB7K7+jITOmgxfofNsB0dlfgrbKsgNT3J2y0TUEb2ZrwD/DmAM0pRPMjm+Nzw9nH3cEn68GOYSxR8a7Arl+b9n81Xb6Akje8ocKnsHTkRx0JIVfYz5lvw5j0ng+bgN4WeprYwgL1ja/spQ3RO/HTcq6YJ9LepWNr0vnED/9Ya7t4l7IvZHMoJMORfKOv/9/ahb/dg1Ba7Xc7AS5x//Z"
+      }
+    }
+  }
+}

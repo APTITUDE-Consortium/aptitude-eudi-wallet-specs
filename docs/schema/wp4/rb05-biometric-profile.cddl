@@ -33,7 +33,7 @@ rb05-iso-data = {
 }
 
 rb05-specific-data = {
-  biometric_reference: protected-face-reference
+  biometric_reference: protected-face-reference / facial-portrait-reference
 }
 
 protected-face-reference = {
@@ -52,6 +52,15 @@ profile-uri = tstr .size (1..512)
 version-text = tstr .size (1..32)
 protected-template = bstr .size (1..16384)
 
+; A separate closed alternative; no matcher or template-profile fields.
+facial-portrait-reference = {
+  modality: "face",
+  verification_mode: "one_to_one",
+  reference_type: "facial_portrait",
+  image_format: "image/jpeg" / "image/jp2",
+  payload: bstr .size (1..262144)
+}
+
 ; RFC 8943 CBOR tag 1004 carrying an RFC 3339 full-date string.
 full-date = #6.1004(tstr)
 
@@ -65,8 +74,10 @@ full-date = #6.1004(tstr)
 ; - the JSON review projection represents payload bstr as canonical base64 text.
 ; - issue_date SHALL be no later than expiry_date.
 ; - expiry_date SHALL satisfy the maximum lifetime rule in RB05 Section 2.5.
-; - format/protection/matcher identifiers SHALL exist in the approved registry.
-; - the full format/version/protection/matcher tuple SHALL be approved together.
-; - payload SHALL conform to the approved tuple.
+; - For protected_template only, format/protection/matcher identifiers SHALL
+;   exist in the approved registry, their tuple SHALL be approved together
+;   and payload SHALL conform to that tuple.
+; - For facial_portrait, validate the decoded image against the signed
+;   image_format and the encoding note referenced by Rulebook Section 3.1.4.1.
 ; - status is mandatory for the proposed v0.1 full mdoc and belongs in the MSO,
 ;   not in either namespace map; oneTime and shortLived are omitted.

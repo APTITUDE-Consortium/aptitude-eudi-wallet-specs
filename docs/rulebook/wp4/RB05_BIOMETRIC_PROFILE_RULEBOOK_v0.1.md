@@ -13,6 +13,7 @@
 | 0.1 | 2026-09-03 | Structured proposal for review of the APTITUDE UC9 Biometric Profile Attestation |
 | 0.1, alignment revision | 2026-09-08 | Align candidate source eligibility and distinguish D4.1's Ready-to-Travel route from the proposed direct-RB05 route; clarify storage and identity-field decisions; semantic schema unchanged |
 | 0.1, editorial revision | 2026-09-11 | Prepare the discussion package, supporting-file links and RFC references; semantic schema and proposed behaviour unchanged |
+| 0.1, working revision | 2026-12-01 | Retain the protected-template representation and propose an authenticated portrait as an alternative. No UC9 decision is implied. |
 
 > This version is complete enough for architectural, privacy, security and interoperability review. It deliberately does not claim production readiness. The identifiers, protected-template profile, trust-list location, status-list location and governance approvals listed in Appendix B must be fixed before a production implementation can claim conformance.
 
@@ -20,16 +21,16 @@
 
 ### 1.1 Document scope and purpose
 
-This Rulebook proposes a device-bound, holder-controlled RB05 Biometric Profile Attestation to support voluntary facial verification at airport touchpoints. It specifies a protected facial-reference credential and, for the proposed direct-RB05 route, its presentation to an authorised checkpoint for one-to-one comparison with a live facial sample. Section 1.7 distinguishes that candidate route from the Ready-to-Travel route already described in D4.1.
+This Rulebook proposes a device-bound, holder-controlled RB05 Biometric Profile Attestation to support voluntary facial verification at airport touchpoints. It specifies a facial-reference credential and, for the proposed direct-RB05 route, its presentation to an authorised checkpoint for one-to-one comparison with a live facial sample. Section 1.7 distinguishes that candidate route from the Ready-to-Travel route already described in D4.1.
 
 The attestation addresses a narrow problem: reusing a facial reference generated from a previously verified identity portrait without placing a reusable biometric database under the control of an airport, airline or issuer. In the APTITUDE UC9 pilot, IN Groupe is the proposed Attestation Provider and Marseille Airport is the proposed operational Relying Party. Those legal and technical roles remain subject to formal confirmation.
 
 RB05 attests that:
 
-1. the issuer generated the protected facial reference, or caused an approved processor to generate it within the issuer's controlled issuance process, using a valid trusted source credential containing an authenticated portrait;
-2. the protected reference belongs to the named RB05 subject;
+1. the issuer prepared the facial reference, or caused an approved processor to prepare it within the issuer's controlled issuance process, using a valid trusted source credential containing an authenticated portrait;
+2. the reference belongs to the named RB05 subject;
 3. the attestation is bound to the Wallet Unit key represented in the mdoc Mobile Security Object (MSO); and
-4. the protected reference is permitted only for transaction-bound one-to-one facial verification under the controls in this Rulebook.
+4. the reference is permitted only for transaction-bound one-to-one facial verification under the controls in this Rulebook.
 
 RB05 is **not**:
 
@@ -37,7 +38,7 @@ RB05 is **not**:
 - a boarding pass, ticket, flight entitlement or boarding authorisation;
 - the UC9 “Ready to Travel” object;
 - a record of a biometric comparison result;
-- a raw portrait or face image;
+- a standalone photograph, a live checkpoint capture or a biometric gallery;
 - permission to perform one-to-many identification, watch-list matching, surveillance, analytics or model training; or
 - evidence that every deployment is automatically compliant with data-protection or AI legislation.
 
@@ -61,9 +62,10 @@ RB05 v0.1 supports one credential format and one biometric use profile:
 - **Biometric modality:** face.
 - **Biometric operation:** one-to-one verification only.
 - **Biometric representation:** a protected facial-template payload identified by an approved format, protection and matcher profile. Cancellability, renewability and linkability properties remain subject to profile evidence and RB05-D05/RB05-D17.
+- **Alternative representation:** an authenticated facial portrait instead of a protected template (§3.1.4.1). Exactly one reference is signed at issuance under an approved policy. Neither representation is the default, and neither may be converted or substituted at presentation. The same data model can be proposed for other uses; this draft does not authorise them.
 - **Storage model:** holder-controlled Wallet Unit; no issuer-, airline- or airport-controlled reusable biometric database.
 
-SD-JWT VC and W3C Verifiable Credentials Data Model encodings are not defined by v0.1. A raw image profile and an indirect pointer to an external biometric database are not defined.
+SD-JWT VC and W3C Verifiable Credentials Data Model encodings are not defined by v0.1. No other image profile or external biometric-database pointer is defined.
 
 ### 1.4 Document structure
 
@@ -89,7 +91,7 @@ In this v0.1 proposal, those words express the proposed conformance requirements
 - **Holder / traveller:** the person to whom RB05 relates and who controls its presentation through a Wallet Unit.
 - **Wallet Unit:** the holder-controlled component that receives, stores and presents RB05 and controls the device-bound private key.
 - **Relying Party / verifier:** an authorised airport component that requests and validates RB05 for a declared purpose.
-- **Biometric reference:** the protected facial representation inside RB05. It remains biometric personal data even when encrypted, transformed or cancellable.
+- **Biometric reference:** the single signed facial representation inside RB05 (protected template or authenticated portrait). It remains biometric personal data even when encrypted, transformed or cancellable. References to a “protected reference” describe its controlled handling, not a claim that the portrait is an irreversible or cancellable template.
 - **Live sample:** a facial sample captured at a checkpoint for presentation-attack detection (PAD) and one-to-one comparison.
 - **Protected-template profile:** a versioned specification defining payload syntax, template protection, keys, matching, thresholds, size and failure behaviour.
 - **Source credential:** an approved PID with an available authenticated portrait, PhotoID or DTC profile used during enrolment under RB05-D22. The candidate list is not a production allowlist. The source credential is not copied into RB05.
@@ -104,6 +106,7 @@ This document provides a candidate contribution to D4.2. [D4.1 Annex A.9](https:
 | Topic | D4.1 description | Candidate position and decision |
 | --- | --- | --- |
 | Portrait source | PID with portrait, PhotoID and/or DTC. | Retain all three as candidate sources; exact accepted profiles, portrait availability/quality and assurance remain under D22. |
+| Portrait or template | Annex A.9 describes a JPEG 2000 source portrait from which a facial template is generated. | The template branch retains this direction. Carrying the image itself would be a change: the UC9 partners must approve its purpose, recipients and safeguards, regardless of the travel route. |
 | Storage | References to both the EUDI Wallet and the airport application; Ready-to-Travel is described as stored in the airport application. | Holder-controlled Wallet Unit proposed for this RB05 profile; confirm component roles and any required profile revision under D02/D12/D19. |
 | Airport flow | Associate the Biometric Profile Attestation with boarding data to issue Ready-to-Travel, then present Ready-to-Travel or the biometric QR option. | Preserve this as route R1; record direct RB05 plus travel-entitlement evidence as alternative R2. Select and specify the integration under D12/D18. |
 | Identity fields | Biometric Profile includes names, birth date, nationality and a document/attestation-type indication. | Candidate namespace model retains names and excludes the other source attributes. Justify or revise the field selection under D11; this is not an agreed correction to D4.1. |
@@ -125,13 +128,13 @@ The normative data model in Chapters 2–3 describes the proposed RB05 credentia
 | RB05-AE-01 | RB05 SHALL contain only issuer-signed data that is necessary to identify the attestation subject and perform the approved one-to-one facial verification. |
 | RB05-AE-02 | RB05 SHALL contain exactly one `biometric_reference` and its modality SHALL be `face`. |
 | RB05-AE-03 | The permitted verification mode SHALL be `one_to_one`. A verifier SHALL reject any other value. |
-| RB05-AE-04 | RB05 SHALL NOT contain a raw portrait, live image, video, unprotected template or reversible source image. |
+| RB05-AE-04 | Only the `facial_portrait` branch may contain a portrait, solely in its signed `payload`. In the template branch raw or reversible images remain forbidden. Neither branch may contain a live image, video or unprotected template. |
 | RB05-AE-05 | RB05 SHALL NOT contain flight number, airline, departure time, seat, booking reference, boarding status or another travel entitlement. |
 | RB05-AE-06 | RB05 SHALL NOT contain an audience attribute. Relying-party and purpose restrictions SHALL be enforced through relying-party registration, request policy and reader authentication. |
 | RB05-AE-07 | RB05 SHALL NOT contain source-credential evidence, a source-document number, a source portrait hash or a source-expiry copy. Source validation belongs to the issuance process. Any minimal issuer-side dependency record is separate from RB05 and must comply with RB05-D20. |
 | RB05-AE-08 | RB05 SHALL NOT contain `category` while it remains a non-qualified EAA. |
-| RB05-AE-09 | The tuple (`format_id`, `format_version`, `protection_profile_id`, `matcher_profile_id`) SHALL be immutable, versioned and registered as one approved compatible combination. A verifier SHALL NOT compose a tuple from identifiers that are individually known but not jointly approved. |
-| RB05-AE-10 | The protected payload SHALL be disclosed atomically with its modality, verification mode and profile identifiers as one `biometric_reference` map. |
+| RB05-AE-09 | For `protected_template`, the tuple (`format_id`, `format_version`, `protection_profile_id`, `matcher_profile_id`) SHALL be immutable, versioned and registered as one approved compatible combination. A verifier SHALL NOT compose a tuple from identifiers that are individually known but not jointly approved. |
+| RB05-AE-10 | The selected payload SHALL be disclosed atomically with all metadata for its signed representation as one `biometric_reference` map. |
 
 ### 2.2 Mandatory attributes
 
@@ -139,11 +142,13 @@ The normative data model in Chapters 2–3 describes the proposed RB05 credentia
 | --- | --- | --- | --- |
 | `family_name` | Current family name of the identified holder, derived only from the authenticated source field using the exact D22-approved mapping and Unicode-normalisation rule; no silent truncation, transliteration or lossy change is permitted. | non-empty Unicode text; exact ISO/IEC 23220-2 constraint to be confirmed under D10/D11 | `Durand` |
 | `given_name` | Current given name(s) of the identified holder, derived only from the authenticated source field using the exact D22-approved mapping and Unicode-normalisation rule; no silent truncation, transliteration or lossy change is permitted. | non-empty Unicode text; exact ISO/IEC 23220-2 constraint to be confirmed under D10/D11 | `Camille` |
-| `biometric_reference` | Atomic protected facial-reference map defined in Section 2.2.1. | map | See Section 3.1.5 |
+| `biometric_reference` | Atomic facial-reference map defined in Section 2.2.1. | map | See Section 3.1.5 |
 
 The combination of `given_name`, `family_name` and the RB05 `document_number` implements the identified-subject profile required for a non-mDL mdoc EAA by ETSI TS 119 472-1. Names SHALL NOT be requested at a checkpoint when the authorised purpose can be achieved by requesting only `biometric_reference` and validating the credential.
 
 #### 2.2.1 Mandatory members of `biometric_reference`
+
+The following table defines `protected_template`, unchanged. The alternative `facial_portrait` uses the closed map in §3.1.4.1. The issuer SHALL sign exactly one branch; mixed keys, an omitted or unknown `reference_type`, or a second reference SHALL be rejected.
 
 | Member | Definition | Type and constraint | Example |
 | --- | --- | --- | --- |
@@ -222,7 +227,7 @@ The `docType` of each relevant `Document` in `DeviceResponse.documents[]` and th
 - Administrative dates SHALL use CBOR tag 1004 `full-date` values in `YYYY-MM-DD` form.
 - `MSO.validityInfo.validFrom` and `validUntil` SHALL use UTC timestamps with seconds precision, `Z` offset and no fractional seconds.
 - CBOR encodings SHALL use deterministic length and integer representations consistent with RFC 8949.
-- D10/D21 SHALL define tested ceilings for the complete DeviceRequest, DeviceResponse, mdoc/CBOR object, nesting/container depth, namespace and item counts, text/byte strings, decoded or decompressed output, parsing time and cryptographic work. The receiver SHALL reject indefinite or non-deterministic forms outside the adopted profile, duplicate map keys, duplicate/conflicting items, trailing data and over-budget structures before expensive cryptographic or biometric processing. The 16 KiB `payload` ceiling is not a whole-message resource limit.
+- D10/D21 SHALL define tested ceilings for the complete DeviceRequest, DeviceResponse, mdoc/CBOR object, nesting/container depth, namespace and item counts, text/byte strings, decoded or decompressed output, parsing time and cryptographic work. The receiver SHALL reject indefinite or non-deterministic forms outside the adopted profile, duplicate map keys, duplicate/conflicting items, trailing data and over-budget structures before expensive cryptographic or biometric processing. A branch’s `payload` ceiling is not a whole-message resource limit.
 - All values in the two namespaces SHALL be carried as digest-protected `IssuerSignedItem` values and covered by `IssuerAuth`.
 - In accordance with ETSI TS 119 472-1 V1.2.1 requirements EAA-4.6.1-02, EAA-4.6.1-07 and EAA-6.6.1-01, the ISO mdoc EAA SHALL be signed using at least a CB-AdES-B-B signature under ETSI TS 119 152-1 V1.1.1, and the signing certificate SHALL follow the EAA Provider profile in clause 6 of ETSI TS 119 412-6 V1.1.1. RB05-D10 must resolve the certificate-carriage compatibility issue recorded in Section 8.2 and select the permitted algorithms, digest suite, any higher CB-AdES level and validation policy before an implementation candidate is issued.
 - RB05 SHALL be device-bound using `MSO.deviceKeyInfo.deviceKey`. A verifier SHALL validate the device authentication and session transcript, not only `IssuerAuth`.
@@ -244,7 +249,7 @@ For example, if `validFrom` is `2026-09-03T00:00:00Z` and `expiry_date` is `2026
 | `issuing_authority_unicode` | `issuing_authority_unicode` | non-empty Unicode `tstr`; exact ISO bound pending D10 | `org.iso.23220.1` | REQUIRED |
 | `biometric_reference` | `biometric_reference` | map defined by CDDL | RB05-specific namespace | REQUIRED |
 
-`category`, `audience`, `oneTime`, `shortLived`, raw portraits, source-evidence fields and travel fields are prohibited in the namespaced v0.1 payload. For this proposed 30-day revocable profile, the selected `status` member SHALL be present in the full mdoc MSO and is not a namespaced RB05 attribute. The structural CDDL and JSON review projection cover namespace values only and therefore do not validate the MSO.
+`category`, `audience`, `oneTime`, `shortLived`, portrait fields outside the permitted `facial_portrait` payload, source-evidence fields and travel fields are prohibited in the namespaced v0.1 payload. For this proposed 30-day revocable profile, the selected `status` member SHALL be present in the full mdoc MSO and is not a namespaced RB05 attribute. The structural CDDL and JSON review projection cover namespace values only and therefore do not validate the MSO.
 
 #### 3.1.4 Protected-template profile registry
 
@@ -267,6 +272,14 @@ The v0.1 registry intentionally contains no approved production entry. The synth
 Profile identifiers SHALL be compared as exact registered UTF-8 strings. An implementation SHALL NOT normalise, follow, fetch or dereference a URI supplied in a credential. It SHALL resolve a tuple only through the locally available, authenticated registry under RB05-D04. This applies equally to `https:`, `file:`, percent-encoded and visually confusable values and prevents credential input from triggering network or file access.
 
 The PAD profile governs the fresh live sample at the checkpoint; it is not a property of the stored enrolment reference and is not encoded in RB05 v0.1. D4.2 shall select an independently versioned PAD/capture policy approved under RB05-D06/D21 and compatible with the registered matcher tuple. A PAD upgrade that preserves the registered matcher input and approved performance envelope need not reissue RB05; an incompatible change requires a new tuple/version and lifecycle decision.
+
+##### 3.1.4.1 Alternative: authenticated facial portrait
+
+The `biometric_reference` map SHALL contain exactly five members: `modality: face`, `verification_mode: one_to_one`, `reference_type: facial_portrait`, `image_format` (`image/jpeg` or `image/jp2`), and `payload` (CBOR byte string). The signed media type must match the bytes. The encoding is either baseline JPEG or boxed JPEG 2000 Part 1, never a raw codestream. The [portrait encoding note](RB05_PORTRAIT_ENCODING_NOTES.md) specifies the proposed image/byte limits, validation rules and synthetic fixtures for this draft. Unrecognised profiles or mixed representations fail closed; an older template-only implementation must reject a portrait.
+
+Prefer original authenticated bytes only if they meet the profile, quality and approved-use requirements and the intended recipients support the encoding. At issuance, any conversion requires an approved, identity-preserving process bound to the source and subject; otherwise reject. Never silently relabel, transcode or substitute a reference. The DTC [DG2 portrait mapping](https://github.com/APTITUDE-Consortium/aptitude-eudi-wallet-specs/blob/853167bc0dfa62f1a09d94bf7c3241de92a822cb/docs/rulebook/wp3/dtc-rulebook.md#L700) is a source-format precedent, not an RB05 mandate.
+
+The template registry, its tuple and application-level template protection are specific to `protected_template`. For a portrait use an approved image-processing configuration, protect readable pixels at rest and in transit to the authorised matching boundary, and erase working copies. A recipient can see and copy the face; credential revocation cannot recall it. D04/D05/D06/D13/D16/D17/D22 must assess conversion, quality and matching performance, protection, retention, linkability and less intrusive alternatives before any real-person portrait use.
 
 #### 3.1.5 Illustrative semantic example
 
@@ -300,7 +313,7 @@ The following is a readable projection of the namespaced values, not the binary 
 }
 ```
 
-In the JSON review projection, `payload` SHALL use canonical padded Base64. The JSON Schema checks alphabet, padding shape and size. Implementations SHALL also reject non-zero unused pad bits such as `AB==` when checking this JSON projection; schema validation alone does not establish canonical encoding. In the actual mdoc, the payload is a CBOR byte string and this JSON-only representation rule does not apply.
+In the JSON review projection, `payload` SHALL use canonical padded Base64. The JSON Schema checks alphabet, padding shape and size. Implementations SHALL also reject non-zero unused pad bits such as `AB==` when checking this JSON projection; decode, enforce the branch-specific byte limit and verify canonical re-encoding; schema validation alone is insufficient. In the actual mdoc, the payload is a CBOR byte string and this JSON-only representation rule does not apply.
 
 The structural CDDL is provided in [rb05-biometric-profile.cddl](../../schema/wp4/rb05-biometric-profile.cddl). A CBOR diagnostic-notation instance is provided in [rb05-example-semantic.diag](../../schema/wp4/rb05-example-semantic.diag). The [JSON Schema](../../schema/wp4/rb05-biometric-profile.schema.json) and [synthetic JSON example](../../schema/wp4/rb05-example-protected-template.json) support review of the same namespace model. The JSON Schema is non-normative; the Rulebook remains the source of field semantics and every constraint that the structural grammar cannot express. These schemas describe the complete issuance/full-credential set of namespace values; they are not schemas for a selectively disclosed DeviceResponse. The Attestation Provider and Wallet Unit validate the full set during issuance/storage. During presentation, a verifier validates the disclosed items against their individual definitions plus the MSO/digests and disclosure policy; it SHALL NOT reject a legitimate selective disclosure merely because undisclosed mandatory issuance fields are absent.
 
@@ -332,7 +345,7 @@ Not supported by RB05 v0.1.
 | Traveller | Voluntarily enrols, reviews issuance, controls presentations, may withdraw and retains a non-biometric route. |
 | Marseille Airport / proposed registered Relying Party | For R2, requests and validates RB05 and performs or commissions PAD and one-to-one comparison inside the approved boundary. For R1, validates the selected Ready-to-Travel/QR artefact under its own agreed profile; direct RB05 checkpoint presentation is not assumed. The exact component/operator and deletion duties remain open under D16; the airline/DCS/airport decision owner remains open under D02/D12/D18. |
 | Ready-to-Travel provider, if R1 is retained | Validates the biometric-profile and travel inputs and issues the derived attestation under a separately agreed profile. D12/D18 confirm the legal entity, protected-reference reuse permission, association evidence, storage, lifecycle and checkpoint validation; no approval is inferred from inclusion of this role. |
-| Biometric processing component/operator (legal role TBD) | Operates only within the approved purpose, trust boundary and protected-template profile and under its documented legal role. Where it acts as a processor, it acts only on the controller's documented instructions. |
+| Biometric processing component/operator (legal role TBD) | Operates only within the approved purpose, trust boundary and approved representation and under its documented legal role. Where it acts as a processor, it acts only on the controller's documented instructions. |
 | Status Provider | Publishes signed, privacy-preserving RB05 status information and meets the agreed update service level. |
 
 The same organisation may perform multiple roles, but the legal identity, technical component and responsibility of each role SHALL be documented. An “airport app” SHALL NOT be called a Wallet Unit unless the Wallet Provider and governance process confirm that status.
@@ -341,32 +354,32 @@ The same organisation may perform multiple roles, but the legal identity, techni
 
 The following preconditions apply when RB05 relates to a real person or pilot participant. Isolated non-production conformance vectors may be generated without a traveller only with test-only identifiers and keys, synthetic identities and non-biometric bytes; they SHALL be visibly marked, kept outside production trust/status systems and never imported into a participant Wallet or used for a biometric/travel decision.
 
-The issuer SHALL issue a real-person RB05 only when all of the following are true:
+The issuer SHALL issue a real-person RB05 only when the selected representation and intended use are explicitly approved and all of the following are true:
 
 1. the traveller has deliberately initiated enrolment and received clear information about purpose, data, retention, recipients, risks and the non-biometric alternative;
 2. the required legal basis and Article 9 GDPR condition have been recorded by the controller, with an approved DPIA for the pilot;
 3. the source credential is permitted by the source-acceptance policy approved under RB05-D22 and has been cryptographically validated for its exact `docType`, format/version, signature, issuer trust, device/holder binding where applicable, assurance, validity, status and presentation freshness;
-4. the source contains the exact authenticated portrait element permitted by RB05-D22 and it is suitable for the approved feature-extraction profile;
+4. the source contains the exact authenticated portrait element permitted by RB05-D22 and it is suitable for the selected template-generation or portrait-quality policy;
 5. the subject data copied to RB05 matches the validated source fields through the exact mapping and normalisation rules approved under RB05-D22;
-6. the protected reference was generated within the approved processing boundary and passes the profile's quality checks;
+6. within the approved processing boundary, the protected template was generated or the authenticated source portrait was validated for inclusion under §3.1.4.1. The selected reference passes the applicable quality checks; a conforming portrait may be used without changing its image bytes;
 7. the target Wallet Unit proves control of the key placed in `MSO.deviceKeyInfo.deviceKey` and uses the current WUA set/construct comprising the required WIA(s) and, because RB05 is device-bound, KA(s). The authorisation server SHALL validate each WIA and its proof of possession at the applicable pushed-authorisation/token endpoints. The credential issuer SHALL validate each KA and credential-binding proof at the Credential Endpoint. The applicable checks include proofs/signatures, Wallet Provider certificates and trust, status/lifecycle, nonce/freshness, Wallet-instance-to-authorisation-server binding, target-key attestation and WSCD/keystore claims;
-8. the issuer can populate an approved production identifier, protected-template profile and status reference; and
-9. an integrity-protected transaction context binds the source presentation and its device authentication/user approval, authorised subject values, biometric-processor result, approved profile tuple, target Wallet WIA/KA/key and credential offer/authorisation to the same fresh enrolment session and the same authenticated Wallet User. The source and target SHALL use the same authenticated Wallet Unit with cryptographic session continuity, unless RB05-D19 approves a specific cross-device/re-key ceremony that proves the relationship.
+8. the issuer can populate an approved production identifier, approved representation and status reference; and
+9. an integrity-protected transaction context binds the source presentation and its device authentication/user approval, authorised subject values, biometric-processor result, approved branch configuration (the registered tuple for a template), target Wallet WIA/KA/key and credential offer/authorisation to the same fresh enrolment session and the same authenticated Wallet User. The source and target SHALL use the same authenticated Wallet Unit with cryptographic session continuity, unless RB05-D19 approves a specific cross-device/re-key ceremony that proves the relationship.
 
-A PID whose portrait is absent, empty, unauthenticated, not disclosed or unsuitable for the approved extraction profile SHALL NOT be treated as a usable biometric source. The candidate source set includes PID with an available authenticated portrait, PhotoID and DTC, consistent with D4.1; each exact type/version/issuer and portrait mapping must be approved under RB05-D22. Inclusion in this candidate set does not imply acceptance of every PID, PhotoID or DTC. The issuer SHALL NOT accept an unlisted type/issuer, lower-assurance substitute or downgrade. If the chosen source cannot supply a usable portrait, enrolment stops before template generation; another approved source may be offered through an explicitly authorised flow, or the traveller uses the non-biometric route. The issuer SHALL NOT encode the source credential, its document number, its portrait or an “attributes evidence” object inside RB05.
+A PID whose portrait is absent, empty, unauthenticated, not disclosed or unsuitable for the approved processing profile SHALL NOT be treated as a usable biometric source. The candidate source set includes PID with an available authenticated portrait, PhotoID and DTC, consistent with D4.1; each exact type/version/issuer and portrait mapping must be approved under RB05-D22. Inclusion in this candidate set does not imply acceptance of every PID, PhotoID or DTC. The issuer SHALL NOT accept an unlisted type/issuer, lower-assurance substitute or downgrade. If the chosen source cannot supply a usable portrait, enrolment stops before reference issuance; another approved source may be offered through an explicitly authorised flow, or the traveller uses the non-biometric route. The issuer SHALL NOT encode the source credential, its document number or an “attributes evidence” object inside RB05. Its portrait is forbidden except as the sole reference under §3.1.4.1.
 
 Combining identity or portrait evidence from multiple source credentials SHALL NOT be accepted unless RB05-D19 and RB05-D22 approve the exact combination, same-subject mapping and fresh-session continuity for every input. The issuer SHALL reject any combination for which that evidence is missing, inconsistent or invalid; possessing several valid credentials does not establish that they concern the same person.
 
 ### 4.3 Issuance flow
 
-Where a Wallet Relying Party requests disclosure of a source `portrait`, the Wallet Provider SHALL ensure that the Wallet Solution warns the Wallet User that the request involves sharing biometric data and requires explicit, specific confirmation, as required by the current Commission Implementing Regulation (EU) 2024/2977, Article 3a. A Relying Party may retain the portrait only to the extent necessary for identification or authentication and in compliance with Union data-protection law, or where another applicable Union or national law that complies with Union data-protection law provides for retention. Transfer to a third country or international organisation is permitted only where Union data-protection law allows it. These portrait-specific safeguards are distinct from this Rulebook's policy for the derived protected reference. Confirmation is a technical safeguard; it is not a substitute for the GDPR legal basis or Article 9 condition.
+Where a Wallet Relying Party requests disclosure of a source `portrait`, the Wallet Provider SHALL ensure that the Wallet Solution warns the Wallet User that the request involves sharing biometric data and requires explicit, specific confirmation, as required by the current Commission Implementing Regulation (EU) 2024/2977, Article 3a. A Relying Party may retain the portrait only to the extent necessary for identification or authentication and in compliance with Union data-protection law, or where another applicable Union or national law that complies with Union data-protection law provides for retention. Transfer to a third country or international organisation is permitted only where Union data-protection law allows it. These portrait-specific safeguards are distinct from this Rulebook's policy for the separately issued RB05 reference (§4.5). Confirmation is a technical safeguard; it is not a substitute for the GDPR legal basis or Article 9 condition.
 
 1. The airport channel creates a single-use enrolment session with a high-entropy nonce and an integrity-protected transaction context.
 2. The registered remote Relying Party requests only the necessary source attributes through the APTITUDE presentation profile.
 3. The Wallet Unit displays the requester, purpose, attributes and retention information and obtains the traveller's explicit approval.
 4. The Relying Party validates the complete source presentation, binds its transcript/digest and authorised values to the enrolment context, and only then forwards the authorised inputs to the biometric processor.
-5. The approved biometric processor generates the protected reference and returns an integrity-protected result bound to the same session and approved profile tuple. The result SHALL identify the authorised processor and its authenticated/signing key and, where available, attest the approved software/profile version and security-relevant configuration.
-6. Before signing, the issuer SHALL either verify the source presentation itself or authenticate an authorised source verifier and verify an integrity-protected validation result under an approved trust policy. It SHALL also authenticate the authorised biometric processor and validate its result, profile/configuration evidence and freshness. The complete evidence SHALL bind the source transcript/digest and source device/user approval, authorised subject values, processor result, approved profile tuple, target Wallet WIA/KA/key and issuance authorisation to the same fresh context and authenticated Wallet User. A same-Wallet cryptographic continuity proof or a specifically approved cross-device/re-key ceremony SHALL establish that relationship. A forged, untrusted, wrongly configured, cross-user, swapped, stale or replayed session, result, template, subject, Wallet key, credential offer or pre-authorised code SHALL be rejected under RB05-D19.
+5. The approved biometric processor generates the protected template or prepares the authenticated portrait under §3.1.4.1 and returns an integrity-protected result bound to the same session and approved configuration (the registered tuple for a template). The result SHALL identify the authorised processor and its authenticated/signing key and, where available, attest the approved software/profile version and security-relevant configuration.
+6. Before signing, the issuer SHALL either verify the source presentation itself or authenticate an authorised source verifier and verify an integrity-protected validation result under an approved trust policy. It SHALL also authenticate the authorised biometric processor and validate its result, profile/configuration evidence and freshness. The complete evidence SHALL bind the source transcript/digest and source device/user approval, authorised subject values, processor result, approved branch configuration, target Wallet WIA/KA/key and issuance authorisation to the same fresh context and authenticated Wallet User. A same-Wallet cryptographic continuity proof or a specifically approved cross-device/re-key ceremony SHALL establish that relationship. A forged, untrusted, wrongly configured, cross-user, swapped, stale or replayed session, result, reference, subject, Wallet key, credential offer or pre-authorised code SHALL be rejected under RB05-D19.
 7. The issuer assigns and collision-checks a fresh, never-reassigned RB05 `document_number`, selects expiry, builds the mdoc and binds it to the validated target Wallet Unit key. If early source invalidation is supported, it creates only the protected minimal dependency record approved under RB05-D20; the source document number, portrait and biometric bytes are excluded.
 8. RB05 issuance SHALL follow ETSI TS 119 472-3 V1.1.1, which builds on HAIP 1.0's profile of OpenID4VCI 1.0, with the applicable adaptations in Commission Implementing Regulation (EU) 2024/2982 as amended by (EU) 2026/1731. APTITUDE RFC-01 may add project constraints only where they are consistent with that incorporated EU profile. Before issuing, the provider SHALL publish signed Issuer Metadata whose RB05 credential configuration identifies the exact type and format, applicable provider access/registration information, selected credential-reuse policy, and the unique URI plus data set or preload reference for the Embedded Disclosure Policy (EDP). RB05-D10 must fix those exact metadata values and how the EDP maps the authorised purpose and attributes to Relying Party certificate identities or entitlements.
 9. The Wallet Unit shows the issuer, attestation type, purpose, validity and sensitive-data notice before accepting storage.
@@ -393,11 +406,11 @@ For R2 checkpoint use, RB05 v0.1 prohibits pre-arrival staging of `biometric_ref
 
 ### 4.5 Disclosure policy
 
-- The `biometric_reference` map is an atomic disclosure unit. A verifier that requests it receives the entire protected-reference map and SHALL be authorised for the associated biometric purpose.
+- The map is one atomic disclosure. Before release, the Wallet SHALL check that the authenticated reader is authorised for the exact purpose, recipient and signed representation and, for a portrait, is authorised and tested for the signed `image_format`. A generic entitlement to `biometric_reference` is insufficient. If those checks, reader capability or holder approval cannot be established, do not release either branch. D03/D10 must define and test how this policy and capability are authenticated before real-person use.
 - `family_name`, `given_name` and `document_number` SHALL each remain independently selectively disclosable. A later version that adds another identity field must also define its independent disclosure policy.
 - At a normal biometric checkpoint, the Relying Party SHOULD request `biometric_reference` only. It SHALL request a name or other identity attribute only when a recorded operational or legal requirement makes it necessary.
 - Before allowing the Wallet User to approve or refuse release of any RB05 attribute, the Wallet Unit SHALL authenticate that user in accordance with the applicable EUDI Wallet user-authentication requirements. The authentication method, security level and validity window SHALL follow the adopted Wallet/WSCA/WSCD profile under RB05-D10. User authentication, explicit approval and mdoc device authentication are three distinct controls; successful user authentication never substitutes for a fresh approval to the displayed request.
-- Before each `biometric_reference` disclosure, the Wallet Unit SHALL clearly display the verified Relying Party/reader and service identity, touchpoint and stated purpose, the fact that a protected biometric reference will be sent for external matching, the authorised recipient/processing boundary, every requested attribute, the declared transient-retention rule and the available non-biometric route. It SHALL let the Wallet User explicitly confirm or refuse that specific request. This transparency and approval control is not, by itself, GDPR consent or another lawful basis.
+- Before each `biometric_reference` disclosure, the Wallet Unit SHALL clearly display the verified Relying Party/reader and service identity, touchpoint and stated purpose, whether a protected template or a recognisable face photograph will be shared for external matching, the authorised recipient/processing boundary, every requested attribute, the declared transient-retention rule and the available non-biometric route. It SHALL let the Wallet User explicitly confirm or refuse that specific request. This transparency and approval control is not, by itself, GDPR consent or another lawful basis.
 - RB05 SHALL NOT be presented silently or continuously. The Wallet Unit SHALL require an explicit holder action for each disclosure transaction.
 - Wallet presentation approval is not, by itself, proof that every GDPR requirement or a valid Article 9 consent condition has been met. Legal basis, transparency and withdrawal handling remain controller obligations.
 
@@ -419,14 +432,14 @@ For the purposes of this v0.1 data model, an authenticated Marseille checkpoint 
 4. for remote presentation, validate that the received response is bound to the exact authenticated request, client, nonce and session, and validate the required response protection and Wallet/device proof under the selected remote profile;
 5. for proximity presentation, validate that the DeviceResponse is bound to the exact session transcript and validate device authentication under the profiled ISO/IEC 18013-5 route;
 6. validate each disclosed item against its field definition and presentation policy, rejecting unknown or prohibited disclosed fields without requiring legitimate undisclosed issuance-mandatory fields; and
-7. validate the complete format/version/protection/matcher tuple against one approved registry entry.
+7. validate the exact registered tuple for a template; for a portrait, validate the signed `image_format`, the payload against §3.1.4.1 and the approved local matcher configuration.
 
 #### Stage B — biometric verification
 
 1. activate live capture only after the traveller's deliberate action;
 2. avoid capturing uninvolved people and apply the approved PAD profile;
 3. generate the live comparison representation inside the approved security boundary;
-4. compare one-to-one against the disclosed protected reference using the registered matcher and threshold; and
+4. compare one-to-one against the disclosed reference using the approved branch-specific matcher and threshold; and
 5. return only the minimum outcome needed by the transaction.
 
 #### Stage C — operational authorisation
@@ -551,7 +564,8 @@ The issuer SHALL support revocation for:
 - withdrawal requiring the credential to become unusable;
 - material change to copied subject data;
 - source credential invalidation only when the approved RB05-D20 dependency/notification mechanism identifies an affected RB05;
-- protected-template, protection or matcher profile compromise/deprecation; and
+- protected-template, protection or matcher profile compromise/deprecation;
+- portrait-processing compromise affecting an issued credential; and
 - termination of the pilot or holder account where continued use is no longer authorised.
 
 A biometric mismatch, PAD failure, capture-quality failure or invalid boarding pass SHALL NOT by itself revoke RB05.
@@ -562,7 +576,7 @@ D09/D10 SHALL select an authenticated Wallet Provider status/revocation feed or 
 
 ### 6.3 Renewal and deletion
 
-Renewal SHALL generate a new `document_number`, a fresh Wallet Unit binding and a newly protected reference. A compromised or deprecated protection profile SHALL NOT be renewed by copying its old payload.
+Renewal SHALL generate a new `document_number`, a fresh Wallet Unit binding and a newly protected template or a freshly validated authenticated portrait. A compromised or deprecated protection profile SHALL NOT be renewed by copying its old payload. Renewal does not revoke a face or erase a disclosed image; changing representation requires separate authorised issuance.
 
 The Wallet Unit SHALL NOT present an expired RB05 or an RB05 it knows to be revoked. It SHALL clearly mark the credential unusable, inform the holder and provide the approved deletion path. D07, D09, D13 and D20 SHALL define end-of-life handling after expiry, revocation, withdrawal, replacement and pilot termination for the Wallet copy, issuer account/mapping, status entries, dependency records, audits and backups. A revoked-status entry SHALL remain available long enough to prevent stale acceptance under the approved trust/status/cache model, and neither its serial nor status slot may be reused.
 
@@ -572,8 +586,8 @@ Revocation does not erase data already disclosed to a Relying Party. Each partic
 
 ### 7.1 Mandatory security controls
 
-- The profile SHALL implement and evidence confidentiality, integrity, irreversibility and renewal/cancellation properties appropriate to ISO/IEC 24745. It SHALL accurately state linkability across the complete credential and presentation transcript. Neither a protected/re-randomised biometric payload nor encrypted transport SHALL be described as presentation-unlinkable while stable `IssuerAuth`/MSO, device-key, status, disclosed-item or protocol identifiers remain correlatable.
-- The protected reference SHALL be encrypted or otherwise protected at application level in addition to Wallet storage and mdoc session protections.
+- The protected-template branch SHALL implement and evidence confidentiality, integrity, irreversibility and renewal/cancellation properties appropriate to ISO/IEC 24745. It SHALL accurately state linkability across the complete credential and presentation transcript. Neither a protected/re-randomised biometric payload nor encrypted transport SHALL be described as presentation-unlinkable while stable `IssuerAuth`/MSO, device-key, status, disclosed-item or protocol identifiers remain correlatable.
+- The template reference SHALL be encrypted or otherwise protected at application level in addition to Wallet storage and mdoc session protections.
 - Wallet keys and cryptographic operations SHALL use the adopted WSCD/WSCA profile.
 - Readers and biometric processing components SHALL use hardened, least-privilege execution boundaries and authenticated software/configuration updates.
 - Live capture SHALL implement a documented PAD profile evaluated under ISO/IEC 30107-3 or an approved equivalent.
@@ -596,7 +610,7 @@ Revocation does not erase data already disclosed to a Relying Party. Each partic
 - Outside an active holder-authorised transaction, the reusable biometric reference SHALL be stored only in the Wallet Unit. An authorised recipient may process it transiently under Section 4.6 and RB05-D16, but the issuer, airport and airline SHALL NOT retain a reusable central copy or an independently usable decryption key that turns a server-side store into a biometric database.
 - Source portraits, unprotected features and issuance copies of the protected reference SHALL be deleted under Section 4.3.
 - At verification, disclosed payloads, decrypted/intermediate templates and live samples SHALL remain only in volatile transaction processing and SHALL be rendered inaccessible immediately after the match decision or failure. They SHALL NOT be retained for model training, analytics or later matching.
-- A protected template remains biometric personal data. It SHALL NOT be treated as anonymous merely because it is encrypted or transformed.
+- A protected template remains biometric personal data. It SHALL NOT be treated as anonymous merely because it is encrypted or transformed. A portrait used in this verification is also identifiable biometric data; §3.1.4.1 applies.
 - A verifier SHALL perform one-to-one comparison only. Indexing RB05 payloads, searching them against a gallery or watch list, or deriving a persistent cross-service identifier is prohibited.
 
 ### 7.3 Legal-assessment boundary
@@ -655,7 +669,7 @@ One-to-one biometric verification is distinct from remote biometric identificati
 
 ## Appendix A — Normative conformance summary
 
-An **RB05 Attestation Provider** conforms only if it validates a trusted portrait source, uses an approved protected-template profile, issues the required mdoc fields, binds the credential to the Wallet Unit, provides status/revocation, deletes biometric working copies and never encodes prohibited data.
+An **RB05 Attestation Provider** conforms only if it validates a trusted portrait source, uses the approved processing policy for the selected branch, issues the required mdoc fields, binds the credential to the Wallet Unit, provides status/revocation, deletes biometric working copies and never encodes prohibited data.
 
 An **RB05 Wallet Unit** conforms only if it validates issuance, protects the device key and credential, authenticates Relying Parties, gives the holder meaningful control, selectively discloses fields and produces valid device authentication.
 
@@ -670,8 +684,8 @@ Conformance SHALL include the tests applicable to the selected route in the [RB0
 | RB05-D01 | WP7/WP2 confirm non-qualified EAA classification and raise the ETSI/template category inconsistency. | No category encoded; no production approval. |
 | RB05-D02 | Confirm the legal issuer, holder component, Wallet Provider, airport app role, Relying Party and processor/controller allocation. | Treat all named roles as proposals only. |
 | RB05-D03 | Allocate final `docType` and custom namespace and decide the applicable catalogue/discovery path; an APTITUDE index alone is not EU registration. | Test-only identifier; no production issuance or general API-discovery claim. |
-| RB05-D04 | Approve the binary template format, exact payload size and profile specification, and publish an authenticated tuple registry with owner, canonical machine-readable location/schema, version/cache/deprecation rules and offline behaviour. | Synthetic test payloads only; no production tuple accepted. |
-| RB05-D05 | Approve template protection, encryption, key ownership, processing boundary, renewal, compromise response and measurable attack-test criteria. | No real biometric payload. |
+| RB05-D04 | Approve the binary template format, exact payload size and profile specification, and publish an authenticated tuple registry with owner, canonical machine-readable location/schema, version/cache/deprecation rules and offline behaviour. For portraits approve encoding, bounded decoding, quality and conversion under §3.1.4.1. | Synthetic test payloads only; no production tuple accepted. |
+| RB05-D05 | Approve template protection, encryption, key ownership, processing boundary, renewal, compromise response and measurable attack-test criteria. For a portrait, approve who may receive the image, how it is protected at rest and in transit, and when working copies must be erased (D15/D16). Account for the fact that revoking the credential cannot recall a disclosed image. | No real biometric payload. |
 | RB05-D06 | Approve matcher, threshold, PAD, accuracy and demographic-differential evidence. | No biometric acceptance decision. |
 | RB05-D07 | Confirm maximum credential lifetime, renewal/replacement sequence, atomicity, recovery and bounded-overlap policy. | Use the proposed 30-day lifetime only in isolated pilot design; no production issuance. |
 | RB05-D08 | Publish the exact machine-readable issuer trust source and issuer-certificate profile, including certificate-status mechanism/source, responder or CRL-signer trust, freshness/cache/outage rules, rollover and emergency removal. | Reject all production issuers. |
@@ -685,7 +699,7 @@ Conformance SHALL include the tests applicable to the selected route in the [RB0
 | RB05-D16 | Fix the checkpoint matching location, recipient interface, key boundary, transient retention and fallback responsibility. | Synthetic interface testing only; no real-person biometric comparison. |
 | RB05-D17 | Analyse whole-presentation correlation and select a mitigation with distinct cryptographic material/proofs, or formally approve and tightly scope the residual linkability. | Re-randomising only the template is insufficient. No presentation/cross-RP unlinkability claim and no real-person pilot until the complete transcript risk and controls are approved. |
 | RB05-D18 | For each D12-selected route, define and test same-traveller evidence, association or presentation binding, validity/status dependencies, live-match freshness and the current travel decision; name the responsible owner/component/interface. | No automated travel authorisation based on an unvalidated R1 derivation or R2 evidence combination; use manual fallback. |
-| RB05-D19 | Define and test integrity-protected same-user continuity from the source presentation/device approval and biometric-processor result to the subject, profile tuple, target Wallet WIA/KA/key and issuance authorisation, including trusted source-verifier and processor evidence paths. | Reject issuance; no production credential or real biometric processing. |
+| RB05-D19 | Define and test integrity-protected same-user continuity from the source presentation/device approval and biometric-processor result to the subject, approved branch configuration, target Wallet WIA/KA/key and issuance authorisation, including trusted source-verifier and processor evidence paths. | Reject issuance; no production credential or real biometric processing. |
 | RB05-D20 | Decide whether and how early source invalidation propagates through a minimal protected dependency record or notification. | Cap expiry at source expiry, revalidate at renewal and make no early-propagation claim. |
 | RB05-D21 | Define the measurable UC9 airport operating envelope: devices, lighting/geometry, latency/throughput, connectivity/cache, clock skew, complete-message parser/resource budgets, retries, accessibility and recovery. | Synthetic functional tests only; no operational-readiness or real-person performance claim. |
 | RB05-D22 | Approve the source-credential eligibility and validation profile: exact types/formats/versions, portrait and subject-field mapping, issuers/trust/status, freshness, holder/device binding and assurance/downgrade rules. | No production RB05 issuance. |
