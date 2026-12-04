@@ -1,0 +1,2097 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="APTITUDE Technical Specification">
+      
+      
+        <meta name="author" content="APTITUDE Consortium">
+      
+      
+        <link rel="canonical" href="https://aptitude-consortium.github.io/aptitude-eudi-wallet-specs/v202612.1/rulebook/wp4/digital-boarding-pass/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Attestation Rulebook for attestations of type Digital Boarding Pass - APTITUDE Technical Specification</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../media/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#attestation-rulebook-for-attestations-of-type-digital-boarding-pass" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="APTITUDE Technical Specification" class="md-header__button md-logo" aria-label="APTITUDE Technical Specification" data-md-component="logo">
+      
+  <img src="../../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            APTITUDE Technical Specification
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Attestation Rulebook for attestations of type Digital Boarding Pass
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/APTITUDE-Consortium/aptitude-eudi-wallet-specs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    APTITUDE-Consortium/aptitude-eudi-wallet-specs
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Attestation Rulebooks
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../wp2-trust-specifications/docs/trust-framework/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Trust Specifications
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../RFCs/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  RFCs
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../itb_plus_user_onboarding/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Testing and Conformance
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../schema/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Schemas
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../standards/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Standards
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../glossary/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Glossary
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="APTITUDE Technical Specification" class="md-nav__button md-logo" aria-label="APTITUDE Technical Specification" data-md-component="logo">
+      
+  <img src="../../../img/logo.png" alt="logo">
+
+    </a>
+    APTITUDE Technical Specification
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/APTITUDE-Consortium/aptitude-eudi-wallet-specs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    APTITUDE-Consortium/aptitude-eudi-wallet-specs
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Attestation Rulebooks
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Attestation Rulebooks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../wp5/mVRC-rulebook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    mVRC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../wp3/dtc-rulebook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DTC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trust Specifications
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Trust Specifications
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trust Framework
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Trust Framework
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../wp2-trust-specifications/docs/trust-framework/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../wp2-trust-specifications/docs/sections/trust-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trust Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../wp2-trust-specifications/docs/sections/trust-artifacts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trust Artifacts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../wp2-trust-specifications/docs/sections/onboarding-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Onboarding Process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../wp2-trust-specifications/docs/sections/trust-evaluation-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trust Evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../wp2-trust-specifications/docs/sections/trust-management-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trust Management and Lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../wp2-trust-specifications/docs/sections/use-cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trust Use Cases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../wp2-trust-specifications/docs/sections/references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../RFCs/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RFCs
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    RFCs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../wp2/generic-issuance-flow-specification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generic Issuance Flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../wp2/Generic-remote-presentation-flow-specification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generic Remote Presentation Flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../RFCs/RFC001/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RFC-01 Credential Issuance Profile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../RFCs/RFC002/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RFC-02 Presentation Profile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../RFCs/RFC003/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RFC-03 Trust Evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../RFCs/RFC004/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RFC-04 Revocation Profile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../RFCs/RFC005/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RFC-05 Proximity Presentation Profile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../itb_plus_user_onboarding/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing and Conformance
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Testing and Conformance
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../itb_plus_user_onboarding/aptitude-itb-user-onboarding-manual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ITB+ User Onboarding Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../itb_plus_user_onboarding/report-submission/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reporting Conformance Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../schema/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Schemas
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Schemas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../standards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Standards
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Glossary
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../glossary-definitions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Definitions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/APTITUDE-Consortium/aptitude-eudi-wallet-specs/edit/main/docs/rulebook/wp4/digital-boarding-pass.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+    
+      
+    
+    <a href="https://github.com/APTITUDE-Consortium/aptitude-eudi-wallet-specs/raw/main/docs/rulebook/wp4/digital-boarding-pass.md" title="View source of this page" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
+    </a>
+  
+
+
+<h1 id="attestation-rulebook-for-attestations-of-type-digital-boarding-pass">Attestation Rulebook for attestations of type Digital Boarding Pass<a class="headerlink" href="#attestation-rulebook-for-attestations-of-type-digital-boarding-pass" title="Permanent link">&para;</a></h1>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Date</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>2026-10-27</td>
+<td>Initial proposal.</td>
+</tr>
+</tbody>
+</table>
+<p>Author(s):</p>
+<ul>
+<li>Leye Yang (Amadeus)</li>
+<li>Hugo LOUP RODRIGUES (Amadeus)</li>
+<li>Nitesh Jha (IATA)</li>
+</ul>
+<p>Feedback:</p>
+<ul>
+<li>Nitesh Jha (<a href="mailto:jhan@iata.org">jhan@iata.org</a>)</li>
+<li>Leye Yang (<a href="mailto:leye.yang@amadeus.com">leye.yang@amadeus.com</a>)</li>
+<li>Hugo LOUP RODRIGUES (<a href="mailto:hugo.rodrigues@amadeus.com">hugo.rodrigues@amadeus.com</a>)</li>
+</ul>
+<h2 id="1-introduction">1 Introduction<a class="headerlink" href="#1-introduction" title="Permanent link">&para;</a></h2>
+<h3 id="11-document-scope-and-purpose">1.1 Document scope and purpose<a class="headerlink" href="#11-document-scope-and-purpose" title="Permanent link">&para;</a></h3>
+<p>This Rulebook defines a Digital Boarding Pass as an Electronic Attestation represented by an ISO/IEC 18013-5 mdoc.</p>
+<p>The Digital Boarding Pass contains a Bar Coded Boarding Pass (BCBP) value as
+defined by IATA Resolution 792. It is intended for use in the European Digital
+Identity Wallet ecosystem and with interoperable wallets beyond Europe.</p>
+<p>The attestation represents a passenger's checked-in entitlement for one or
+more flight legs. It may be issued by an airline or by an authorised party
+acting on behalf of an airline. It may be presented to an airline, airport,
+ground handler, security checkpoint, boarding gate, lounge operator, or other
+authorised Relying Party.</p>
+<p>Representing the boarding pass as a verifiable credential allows Relying
+Parties to use established issuer-trust and cryptographic-verification
+mechanisms. This helps detect forged or altered boarding passes, reduce fraud,
+support data minimisation, and provide a consistent verification method. A
+standards-based credential format also supports interoperability with EUDIW and
+compatible wallets beyond Europe.</p>
+<p>The profile preserves the existing BCBP representation so that mdoc-based
+verification can coexist with established airline and airport systems. It
+supports remote and proximity presentation and may be presented together with
+other credentials, including a Photo ID credential when a contactless travel
+use case requires face-image matching.</p>
+<p>This Rulebook uses a table-based mdoc definition. Only mandatory BCBP elements that are
+generally available SHOULD be required in the baseline profile.</p>
+<h3 id="12-document-structure">1.2 Document structure<a class="headerlink" href="#12-document-structure" title="Permanent link">&para;</a></h3>
+<p>This Rulebook is structured as follows:</p>
+<ul>
+<li><strong>Chapter 2 - Attestation attributes and metadata:</strong> defines the boarding pass data
+  model, requirements, structure, and contactless-travel considerations.</li>
+<li><strong>Chapter 3 - Attestation encoding:</strong> defines the ISO/IEC 18013-5 mdoc
+  document type, namespace, <code>bcbp_string</code> data element, and value rules.</li>
+<li><strong>Chapter 4 - Attestation Usage:</strong> defines airline remote issuance, remote
+  presentation, standalone and combined presentation, proximity presentation, and seamless journeys without a boarding-pass presentation.</li>
+<li><strong>Chapter 5 - Trust anchors:</strong> defines trust-model dependencies and the
+  distinction between test and production environments.</li>
+<li><strong>Chapter 6 - Validity and status:</strong> defines validity, replacement, status,
+  revocation dependencies, and operational fallback.</li>
+<li><strong>Chapter 7 - Compliance:</strong> defines mdoc-profile compliance, data
+  minimisation, interoperability, and future encoding profiles.</li>
+<li><strong>Chapter 8 - Considerations for issuance:</strong> defines issuer data sources,
+  BCBP validation, multi-leg handling, and identity-matching considerations.</li>
+<li><strong>Chapter 9 - References:</strong> lists the standards and implementation guides
+  used by this Rulebook.</li>
+</ul>
+<h3 id="13-key-words">1.3 Key words<a class="headerlink" href="#13-key-words" title="Permanent link">&para;</a></h3>
+<p>This document uses the capitalised keywords 'SHALL', 'SHOULD' and 'MAY' as specified in [RFC 2119], i.e. to indicate requirements, recommendations and options specified in this document.</p>
+<h3 id="14-terminology">1.4 Terminology<a class="headerlink" href="#14-terminology" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Digital Boarding Pass</td>
+<td>An mdoc containing the BCBP data element <code>bcbp_string</code>.</td>
+</tr>
+<tr>
+<td>BCBP</td>
+<td>Bar Coded Boarding Pass defined by IATA Resolution 792.</td>
+</tr>
+<tr>
+<td><code>bcbp_string</code></td>
+<td>The text-string mdoc data element containing the BCBP value.</td>
+</tr>
+<tr>
+<td>Issuer</td>
+<td>An airline or authorised party issuing the attestation.</td>
+</tr>
+<tr>
+<td>Wallet Unit</td>
+<td>An EUDI Wallet or another compatible wallet holding and presenting the attestation.</td>
+</tr>
+<tr>
+<td>Relying Party</td>
+<td>An authorised verifier receiving and validating the attestation.</td>
+</tr>
+<tr>
+<td>Flight leg</td>
+<td>One flight coupon represented in the BCBP.</td>
+</tr>
+<tr>
+<td>DCS</td>
+<td>Departure Control System managing check-in and boarding data.</td>
+</tr>
+<tr>
+<td>mdoc reader</td>
+<td>A device or software component requesting and validating an mdoc.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="15-out-of-scope">1.5 Out of scope<a class="headerlink" href="#15-out-of-scope" title="Permanent link">&para;</a></h3>
+<p>The following topics are outside the scope of this Rulebook:</p>
+<ul>
+<li>detailed trust-list governance and certificate-policy definition;</li>
+<li>normative wallet user-interface and user-experience requirements;</li>
+<li>airline booking, payment, baggage, immigration, and border-control business
+  processes;</li>
+<li>a separate SD-JWT encoding profile. Although the attestation rules defined in this rulebook can be used for creating SD JWT based boarding pass.</li>
+<li>derived credential issuance, including the issuance or self-derivation of a biometric boarding-pass VC after advance biometric verification.</li>
+<li>physical barcode-reader and airport-gate implementation.</li>
+<li>the complete wallet provisioning protocol used to deliver the attestation.</li>
+</ul>
+<p>This Rulebook describes dependencies on these topics where necessary for
+interoperability, but does not prescribe their implementation.</p>
+<h2 id="2-attestation-attributes-and-metadata">2 Attestation attributes and metadata<a class="headerlink" href="#2-attestation-attributes-and-metadata" title="Permanent link">&para;</a></h2>
+<h3 id="21-introduction">2.1 Introduction<a class="headerlink" href="#21-introduction" title="Permanent link">&para;</a></h3>
+<p>The Digital Boarding Pass SHALL represent the BCBP data model defined by IATA
+Resolution 792. The BCBP multiple-leg format uses format code <code>M</code> and supports
+one to four flight legs.</p>
+<p>The BCBP payload consists of a mandatory fixed-length section followed by an
+optional variable-length section. The value may contain conditional fields,
+airline individual-use data, structured messages, length indicators, padding,
+and security data defined by the BCBP standard.</p>
+<p>The baseline profile does not require every optional BCBP field. It requires
+the BCBP value to contain the mandatory elements that are generally available
+and to preserve the original BCBP encoding and structure.</p>
+<h3 id="22-requirements-on-the-data-model">2.2 Requirements on the data model<a class="headerlink" href="#22-requirements-on-the-data-model" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DBP-AE-01</td>
+<td>The Digital Boarding Pass SHALL use an ISO/IEC 18013-5-compatible mdoc representation.</td>
+</tr>
+<tr>
+<td>DBP-AE-02</td>
+<td>The mdoc SHALL use the document type and namespace defined in Chapter 3.</td>
+</tr>
+<tr>
+<td>DBP-AE-03</td>
+<td>The issuer-signed namespace SHALL contain the mandatory <code>bcbp_string</code> data element.</td>
+</tr>
+<tr>
+<td>DBP-AE-04</td>
+<td>The <code>bcbp_string</code> value SHALL follow IATA Resolution 792.</td>
+</tr>
+<tr>
+<td>DBP-AE-05</td>
+<td>The <code>bcbp_string</code> value SHALL preserve BCBP field ordering, padding, length indicators, and required structural sections.</td>
+</tr>
+<tr>
+<td>DBP-AE-06</td>
+<td>Only mandatory BCBP elements that are generally available SHOULD be required by the baseline profile.</td>
+</tr>
+<tr>
+<td>DBP-AE-07</td>
+<td>The issuer-signed data SHALL be protected by issuer authentication.</td>
+</tr>
+<tr>
+<td>DBP-AE-08</td>
+<td>A verifier SHALL reject a value that cannot be parsed or validated as a BCBP.</td>
+</tr>
+<tr>
+<td>DBP-AE-09</td>
+<td>The BCBP value SHALL NOT be replaced by a second proprietary semantic model.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="23-bcbp-structure">2.3 BCBP structure<a class="headerlink" href="#23-bcbp-structure" title="Permanent link">&para;</a></h3>
+<p>IATA Resolution 792, Version 6, defines the BCBP standard. It specifies:</p>
+<ul>
+<li>format code <code>M</code> for the multiple-leg format;</li>
+<li>one to four flight legs;</li>
+<li>mandatory passenger, flight, and check-in data;</li>
+<li>conditional and airline individual-use data; and</li>
+<li>security sections for signing and verification data.</li>
+</ul>
+<p>The BCBP variable-size field uses ASCII-printed hexadecimal length indicators.
+Where present, the BCBP version header identifies the version marker and
+version number. Unique and repeated structured-message fields identify the
+lengths of their respective data areas. These values are required for robust
+parsing and lossless reconstruction of the BCBP value.</p>
+<p>The BCBP may be carried in PDF417, Aztec, QR Code, DataMatrix, or Code 128
+representations.</p>
+<p>This Rulebook does not prescribe a physical barcode
+symbology; <code>bcbp_string</code> preserves the BCBP data independent of the storage and rendering
+technology.</p>
+<h3 id="24-contactless-travel-requirements">2.4 Contactless travel requirements<a class="headerlink" href="#24-contactless-travel-requirements" title="Permanent link">&para;</a></h3>
+<p>For contactless travel, the Relying Party airport touchpoint MAY request the
+Digital Boarding Pass together with additional identity related data such as epassport portrait image stored in a Photo ID (ISO 23220-4 Annex C) attestation.</p>
+<p>The combined presentation (photoID + digital boarding pass) MAY support identity matching, biometric comparison,
+or another airport policy. The Relying Party SHALL request only the minimum
+identity and boarding data needed for the decision.</p>
+<h2 id="3-attestation-encoding">3 Attestation encoding<a class="headerlink" href="#3-attestation-encoding" title="Permanent link">&para;</a></h2>
+<h3 id="31-isoiec-18013-5-compliant-encoding">3.1 ISO/IEC 18013-5-compliant encoding<a class="headerlink" href="#31-isoiec-18013-5-compliant-encoding" title="Permanent link">&para;</a></h3>
+<p>The Digital Boarding Pass SHALL be encoded as an ISO/IEC 18013-5 mdoc.</p>
+<p>The document type is:</p>
+<div class="highlight"><pre><span></span><code>org.iata.boardingpass.1
+</code></pre></div>
+<p>The issuer-signed namespace is:</p>
+<div class="highlight"><pre><span></span><code>org.iata.bcbp.1
+</code></pre></div>
+<p>The namespace contains the following data element:</p>
+<div class="highlight"><pre><span></span><code>bcbp_string
+</code></pre></div>
+<p>The data element SHALL be encoded as a CBOR text string (<code>tstr</code>). The string
+value SHALL follow IATA Resolution 792.</p>
+<h3 id="32-mdoc-profile-table">3.2 mdoc profile table<a class="headerlink" href="#32-mdoc-profile-table" title="Permanent link">&para;</a></h3>
+<p>The following table is normative for this profile.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docType</code></td>
+<td><code>org.iata.boardingpass.1</code></td>
+<td>mdoc document type. It SHALL be present in the mdoc structure. The <code>.1</code> suffix identifies version 1 of the document type.</td>
+</tr>
+<tr>
+<td>Namespace</td>
+<td><code>org.iata.bcbp.1</code></td>
+<td>Required issuer-signed namespace holding the BCBP data element.</td>
+</tr>
+<tr>
+<td>Data-element identifier</td>
+<td><code>bcbp_string</code></td>
+<td>Mandatory <code>tstr</code> text string as defined by CBOR. It contains the Bar Coded Boarding Pass string encoded as text. The string value SHALL explicitly follow IATA Resolution 792 BCBP.</td>
+</tr>
+</tbody>
+</table>
+<p>The mdoc envelope SHALL use the issuer-authentication and device-authentication
+structures required by the applicable ISO/IEC 18013-5 profile.</p>
+<h2 id="4-attestation-usage">4 Attestation Usage<a class="headerlink" href="#4-attestation-usage" title="Permanent link">&para;</a></h2>
+<p>This section describes how Digital Boarding Pass attestations are intended to
+be issued and used. Requested attributes are examples; a Relying Party MAY
+request other data required by an approved use case.</p>
+<h3 id="41-airline-remote-issuance">4.1 Airline remote issuance<a class="headerlink" href="#41-airline-remote-issuance" title="Permanent link">&para;</a></h3>
+<p>At online check-in, the airline or an authorised issuer creates the BCBP value,
+validates the booking and DCS data, passenger admissibility for international travel and issues the mdoc to the Wallet Unit. For passenger admissibility during international travel(non-schengen area) airline MAY request additional information which may include APTITUDE DTC and optionally APTITUDE DTA (only for non-existent Interactive Advance Passenger Information System). On successful admissibility check it SHALL issue the boarding pass into the wallet as per the attestation encoding defined in §3.</p>
+<h3 id="42-proximity-presentation-at-airport-touchpoints">4.2 Proximity presentation at airport touchpoint(s)<a class="headerlink" href="#42-proximity-presentation-at-airport-touchpoints" title="Permanent link">&para;</a></h3>
+<p>It is REQUIRED for on-demand 1:1 biometric matching when the portrait image is not shared in advance.
+Other on-demand or offline presentations SHOULD use this profile.</p>
+<p>At the day of travel, an airport touchpoint reader MAY present QR code for device engagement. The presentation request MAY include noarding pass to verify the journy details together with travel credential such as APTITUDE DTC to esverifytablish the passenger identity. The proximity flow SHALL follow the [ISO/IEC 18013-5:2021] specification.</p>
+<p>Validation will include</p>
+<ul>
+<li>Issuer data authentication of credentials</li>
+<li>Validation of certificate chain</li>
+<li>Mobile security object validation for mdoc</li>
+<li>Check if its not revoked</li>
+<li>If selective disclosure was used then verifying integrity and authenticity of the disclosed data</li>
+<li>Matching portrait image with the face capture by biometric gates. How this is done is out of scope for the rulebook.</li>
+<li>Validating passenger travel data from boarding pass and travel credential to the DCS and other required systems</li>
+</ul>
+<p>mdoc validation shall be done as per [ISO/IEC 18013-5:2021] together with [ISO/IEC 18013.2] for revocation checks.</p>
+<h3 id="43-seamless-journey-without-a-boarding-pass-presentation">4.3 Seamless journey without a boarding-pass presentation<a class="headerlink" href="#43-seamless-journey-without-a-boarding-pass-presentation" title="Permanent link">&para;</a></h3>
+<p>A Digital Boarding Pass is not required in every passenger journey. In a
+seamless tap-and-go or similar proximity experience, the passenger may present
+an identity attestation alone. The airline or airport system may use the
+verified subject or authorised identifier to retrieve booking and boarding
+state from the DCS and perform the admissibility decision.</p>
+<p>The Digital Boarding Pass MAY be requested as a fallback when the operational
+record cannot be retrieved or reconciled.</p>
+<h2 id="5-trust-anchors">5 Trust anchors<a class="headerlink" href="#5-trust-anchors" title="Permanent link">&para;</a></h2>
+<p>This Rulebook does not define trust-list governance, certificate policy, or
+trust-anchor distribution. The issuer and Relying Party SHALL use the recognised trust framework for establishing and validating issuer.</p>
+<h2 id="6-validity-and-status">6 Validity and status<a class="headerlink" href="#6-validity-and-status" title="Permanent link">&para;</a></h2>
+<p>The mdoc validity information SHALL set <code>validUntil</code> to the last-leg journey
+departure time or shortly thereafter. The Relying Party SHALL reject an expired
+credential or one that does not apply to the current flight and operational
+context.</p>
+<h2 id="7-compliance">7 Compliance<a class="headerlink" href="#7-compliance" title="Permanent link">&para;</a></h2>
+<h3 id="71-mdoc-profile-compliance">7.1 mdoc profile compliance<a class="headerlink" href="#71-mdoc-profile-compliance" title="Permanent link">&para;</a></h3>
+<p>An implementation claiming compliance with this Rulebook SHALL:</p>
+<ul>
+<li>use <code>docType</code> <code>org.iata.boardingpass.1</code>;</li>
+<li>use namespace <code>org.iata.bcbp.1</code>;</li>
+<li>contain <code>bcbp_string</code> encoded as a CBOR text string (<code>tstr</code>);</li>
+<li>format <code>bcbp_string</code> according to IATA Resolution 792;</li>
+<li>preserve mandatory BCBP structure, ordering, padding, and length indicators;</li>
+<li>protect issuer-signed data using the applicable mdoc authentication; and</li>
+<li>support the required presentation and validation checks.</li>
+</ul>
+<h3 id="72-data-minimisation-and-interoperability">7.2 Data minimisation and interoperability<a class="headerlink" href="#72-data-minimisation-and-interoperability" title="Permanent link">&para;</a></h3>
+<p>Only mandatory BCBP elements SHOULD be required by the baseline profile.</p>
+<p>The profile supports EUDI Wallets and compatible wallets when the
+participating systems implement the same mdoc data model, IATA BCBP value
+rules, issuer authentication, and presentation mechanisms.</p>
+<h3 id="73-other-encodings">7.3 Other encodings<a class="headerlink" href="#73-other-encodings" title="Permanent link">&para;</a></h3>
+<p>This Rulebook does not define an SD-JWT profile. A future companion profile
+MAY define another SD JWT version based one existing rulebook specifications for mdoc.</p>
+<h2 id="8-considerations-for-issuance">8 Considerations for issuance<a class="headerlink" href="#8-considerations-for-issuance" title="Permanent link">&para;</a></h2>
+<p>The issuer SHOULD derive <code>bcbp_string</code> from an authoritative airline or DCS
+record and SHOULD validate it before signing. The issuer SHOULD ensure that
+the generally available mandatory BCBP elements are present and SHOULD avoid
+making carrier-specific optional data a requirement.</p>
+<p>For multi-leg journeys, the issuer SHALL preserve the original BCBP leg order,
+length indicators, padding, and all required structural fields.</p>
+<p>If the issuer performs identity matching, it SHOULD request only the minimum
+PID or Photo ID data needed for that purpose.</p>
+<p>Boarding pass data may change before departure several times. The issuer SHALL consider sending the updates and notification to user for re-issuance or refreshing of the existing boarding pass credential and keep this upto date. How to handle the boarding pass update is out of scope for this rulebook.</p>
+<h2 id="9-references">9 References<a class="headerlink" href="#9-references" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Reference</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IATA Resolution 792, Version 6</td>
+<td>Bar Coded Boarding Pass specification, effective June 2016.</td>
+</tr>
+<tr>
+<td>IATA BCBP Implementation Guide</td>
+<td>Technical implementation details for the BCBP standard.</td>
+</tr>
+<tr>
+<td>ISO/IEC 18013-5:2021</td>
+<td>Mobile document data model, issuer authentication, device engagement, session data, and proximity presentation.</td>
+</tr>
+<tr>
+<td>ISO/IEC 18013-5.2</td>
+<td>ISO/IEC 18013-5, Personal identification --- ISO-compliant driving licence - Part 5: Mobile driving licence (mDL) application, second edition</td>
+</tr>
+<tr>
+<td>ISO/IEC 18013-7</td>
+<td>Complementary online presentation functions for mobile documents.</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+  
+    
+  
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Last update">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="November 23, 2026 08:04:48 UTC">November 23, 2026 08:04:48</span>
+  </span>
+
+    
+    
+    
+    
+  </aside>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+    <div class="md-footer-meta md-typeset">
+        <div class="md-footer-meta__inner md-grid">
+            <div class="md-copyright">
+                <div>
+                    Made with
+                    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+                        Material for MkDocs
+                    </a>
+                </div>
+            </div>
+            <div class="md-footer-cofunded">
+                <img src="../../../img/eu-cofunded.png" alt="Co-funded by the European Union">
+            </div>
+        </div>
+    </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["content.action.edit", "content.action.view", "content.code.annotate", "content.code.copy", "navigation.footer", "navigation.indexes", "navigation.instant", "navigation.instant.progress", "navigation.path", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.tracking", "search.highlight", "search.suggest", "toc.follow", "toc.integrate"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "provider": "mike"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../media/mermaid.min.js"></script>
+      
+        <script src="../../../media/mermaid-init.js"></script>
+      
+        <script src="../../../media/mathjax-init.js"></script>
+      
+        <script src="../../../media/mathjax-tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
