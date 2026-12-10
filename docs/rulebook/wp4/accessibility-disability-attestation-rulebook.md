@@ -18,7 +18,6 @@
 
 > **Draft status**
 
-
 ## 1 Introduction
 
 ### 1.1 Document scope and purpose
