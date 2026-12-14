@@ -22,12 +22,12 @@ The attestation will also support additional entitlements and can be linked to c
 
 ### 1.2 Document structure
 This Rulebook is structured as follows:
-Chapter 2, which describes the attestation attributes and metadata in an encoding-independent manner.  
-Chapter 3, which specifies how the attestation attributes and metadata are encoded in case the attestation complies with [ISO/IEC 18013-5] and/or [SD-JWT VC] and/or [W3C VCDM v2.0].   
-Chapter 4, which specifies attestation usage.  
-Chapter 5, which defines how trust anchors for attestation verification can be obtained.  
-Chapter 6, which defines attestation revocation mechanisms.  
-Chapter 7, which provides compliance information.  
+Chapter 2 describes the attestation attributes and metadata in an encoding-independent manner.  
+Chapter 3 specifies how the attestation attributes and metadata are encoded in case the attestation complies with [ISO/IEC 18013-5] and/or [SD-JWT VC] and/or [W3C VCDM v2.0].   
+Chapter 4 specifies attestation usage.  
+Chapter 5 defines how trust anchors for attestation verification can be obtained.  
+Chapter 6 defines attestation revocation mechanisms.  
+Chapter 7 provides compliance information.  
 
 ### 1.3 Key words
 This document uses the capitalised key words 'SHALL', 'SHOULD' and 'MAY' as specified in [RFC 2119], i.e., to indicate requirements, recommendations and options specified in this document.
