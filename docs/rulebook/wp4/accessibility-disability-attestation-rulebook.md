@@ -540,7 +540,7 @@ Where both this card and PID are presented, `family_name`, `given_name` and
 
 ### 4.3 Presentation contexts
 
-The attestation may be presented remotely or in proximity. Both cases use the
+The attestation may be presented remotely. Both cases use the
 SD-JWT VC encoding defined in Chapter 3. This Rulebook does not define an mdoc
 profile.
 
