@@ -7,6 +7,8 @@ the pilot relies on. It is not a survey of everything published in the EUDI
 Wallet domain: it records which standards APTITUDE commits to, at which version,
 and on what basis.
 
+For a per-RFC view of the base standards and of the topics each RFC leaves out, see [Standards baseline of the RFCs](RFCs/standards-baseline.md).
+
 ## Column definitions
 
 The table below uses the classification scheme introduced by the European

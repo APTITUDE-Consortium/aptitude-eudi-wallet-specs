@@ -16,6 +16,8 @@ This section contains the Request for Comments (RFCs) that define the technical 
 | [RFC-04 Revocation Profile](RFC004.md)          | Defines the profile for interoperable credential verification across APTITUDE pilots |
 | [RFC-05 Proximity RFC](RFC005.md)               | Defines the credential proximity presentation and verification flow for APTITUDE pilots |
 
+The base standards and versions profiled by each RFC, and the topics each RFC leaves out, are summarised in [Standards baseline of the RFCs](standards-baseline.md).
+
 ## Candidate RFCs
 
 | Document | Description |
