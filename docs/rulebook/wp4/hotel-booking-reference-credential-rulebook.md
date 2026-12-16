@@ -11,6 +11,7 @@
 | 0.3     | 26-08-2026 | Aligned display name, nested claim set and check-in composition with the issuer schema for Accommodation Voucher (`booking_reference_credential`), PID and optional European Disability Card. |
 | 0.4     | 02-11-2026 | Allowed one entity to fill every role, optional `supplierReference` and guest name, a qualified EAA where the issuer is a QTSP, and the Digital Room Key as a separate mdoc. |
 | 0.5     | 16-11-2026 | Set the Verifiable Credential Type to `urn:eu:aptitude:booking:reference:1`, in line with the other APTITUDE rulebooks. The issuer-configuration identifier remains `booking_reference_credential`. |
+| 0.6     | 16-12-2026 | Aligned `category` with ETSI TS 119 472-1, showed holder binding as a `cnf.jwk`, required association with the primary guest, and set the European Disability Card `vct` to `urn:eudi:EuropeanDisabilityCard:it:1`. |
 
 **Feedback:**
 
@@ -63,7 +64,7 @@ applicable jurisdiction and hotel policy.
 
 Where the guest optionally requests accessibility-related assistance (for example
 an easier-access room or assistance with the room), the European Disability Card
-(`urn:eu.europa.ec.eudi:edc:1`) MAY be presented in the same check-in transaction.
+(`urn:eudi:EuropeanDisabilityCard:it:1`) MAY be presented in the same check-in transaction.
 That presentation is optional and is defined in the European Disability Card
 Rulebook.
 
@@ -136,21 +137,18 @@ wallet presentation is used for booking retrieval or check-in.
 
 ### 2.1 Legal category
 
-For the SEDIT-X pilot, the credential is a **non-qualified EAA**:
-
-```text
-eaa:eu:non-qualified
-```
+For the SEDIT-X pilot, the credential is a **non-qualified EAA**. An SD-JWT VC
+that is a non-qualified EAA SHALL NOT include the `category` claim
+(ETSI TS 119 472-1, clause 5.2.2.1).
 
 A deployment MAY issue the credential as a qualified EAA when the issuer is a
 qualified trust service provider and the attestation meets the requirements
-for a qualified electronic attestation of attributes:
+for a qualified electronic attestation of attributes. That credential SHALL
+include the `category` claim with this value:
 
 ```text
-eaa:eu:qualified
+urn:etsi:esi:eaa:eu:qualified
 ```
-
-The issued credential SHALL use exactly one of these category values.
 
 ### 2.2 Design principles
 
@@ -203,7 +201,6 @@ needed for reservation matching. That name MAY be omitted.
 
 | **Data Identifier**      | **Definition**                                                                        | **Data type**           | **Example value**                                    |
 | ------------------------ | ------------------------------------------------------------------------------------- | ----------------------- | ---------------------------------------------------- |
-| `category`               | Legal category.                                                                       | string                  | `eaa:eu:non-qualified`                               |
 | `issuer`                 | Identifier of the credential issuer, such as a DMC, hotel or authorised issuer.       | string or URI           | `https://issuer.avratours.example`                   |
 | `credential_type`        | Encoding-independent credential type identifier. SHALL equal the `vct`.               | string                  | `urn:eu:aptitude:booking:reference:1`                |
 | `issued_at`              | Credential issuance timestamp.                                                        | date-time               | `2026-06-12T11:30:00Z`                               |
@@ -223,6 +220,9 @@ needed for reservation matching. That name MAY be omitted.
 | `privacy_notice`         | URI of privacy information.                                                           | URI           | `https://issuer.example/privacy`                           |
 | `issuer_policy`          | URI of issuance and verification policy.                                              | URI           | `https://issuer.example/policy`                            |
 | `display_locale`         | Preferred display language.                                                           | string        | `en`                                                       |
+
+`category` is included only when the credential is issued as a qualified EAA,
+as specified in §2.1. Its value SHALL then be `urn:etsi:esi:eaa:eu:qualified`.
 
 ## 3 Attestation encoding
 
@@ -295,6 +295,8 @@ selectively disclosable when the claim is issued (ARF Annex 2 Topic 12,
 ARB_30). It does not by itself require the claim to be present.
 `supplierReference`, `guest.givenName` and `guest.familyName` MAY be absent,
 as specified in §2.3. When they are issued, the MUST rows apply.
+`category` SHALL be absent for a non-qualified EAA and SHALL be present for a
+qualified EAA, as specified in §2.1. When it is present, the MUST NOT row applies.
 
 Nested objects SHALL be selectively disclosable at the smallest practical semantic
 unit. A verifier SHALL be able to request `reservationReference` and `property.id`
@@ -310,7 +312,12 @@ without receiving the full guest name where that name is not required.
   "exp": 1781607600,
   "vct": "urn:eu:aptitude:booking:reference:1",
   "cnf": {
-    "jkt": "wallet-key-thumbprint"
+    "jwk": {
+      "kty": "EC",
+      "crv": "P-256",
+      "x": "example-wallet-key-x",
+      "y": "example-wallet-key-y"
+    }
   },
   "status": {
     "status_list": {
@@ -318,7 +325,6 @@ without receiving the full guest name where that name is not required.
       "uri": "https://status.booking.example/atl/2026-06/12"
     }
   },
-  "category": "eaa:eu:non-qualified",
   "id": "8f2c1e4a-6b9d-4c21-9a0e-2d7f5b8c1a90",
   "reservationReference": "BR-2026-00042",
   "supplierReference": "SUP-2026-00001",
@@ -343,6 +349,9 @@ without receiving the full guest name where that name is not required.
   "trust_anchor_reference": "https://trust.aptitude.example/hospitality-issuers"
 }
 ```
+
+This example is a non-qualified EAA and therefore omits `category`. A qualified
+issuance SHALL include `"category": "urn:etsi:esi:eaa:eu:qualified"`.
 
 ### 3.3 W3C Verifiable Credentials Data Model-based encoding
 
@@ -380,7 +389,7 @@ conforms to this flow.
 
 The credential **SHOULD be device-bound**.
 
-The issuer SHOULD associate it with the primary guest using:
+The issuer SHALL associate it with the primary guest using:
 
 - verified identity data collected during booking;
 - a holder-binding key; or
@@ -449,9 +458,9 @@ PID `given_name` / `family_name` where guest-to-booking binding is required.
 #### 4.3.3 Optional European Disability Card
 
 After or together with voucher and PID verification, the guest MAY present a
-European Disability Card (`european_disability_card`,
-`vct` `urn:eu.europa.ec.eudi:edc:1`) to request assistance with the room, an
-easier-access room, or related hospitality accommodations.
+European Disability Card (`vct` `urn:eudi:EuropeanDisabilityCard:it:1`) to
+request assistance with the room, an easier-access room, or related hospitality
+accommodations.
 
 That presentation is optional. The hotel SHALL NOT treat absence of the card as
 absence of an accessibility need. The requested EDC claims and verifier
@@ -684,5 +693,5 @@ Open matters include:
 | [Topic 12]                             | ARF Annex 2, Topic 12 — Attestation Rulebooks                                                              |
 | [ETSI TS 119 472-1]                    | Electronic Attestation of Attributes; building blocks and general requirements                             |
 | [PID Implementing Regulation]          | Commission Implementing Regulation (EU) 2024/2977 — PID                                                    |
-| [European Disability Card Rulebook]    | APTITUDE WP4 Rulebook for `european_disability_card` (`urn:eu.europa.ec.eudi:edc:1`)                       |
+| [European Disability Card Rulebook]    | APTITUDE WP4 Rulebook for the European Disability Card (`vct` `urn:eudi:EuropeanDisabilityCard:it:1`)      |
 | [Digital Room Key Rulebook]            | APTITUDE WP4 Rulebook for `eu.europa.ec.eudi.aptitude.room_key.1`                                          |
