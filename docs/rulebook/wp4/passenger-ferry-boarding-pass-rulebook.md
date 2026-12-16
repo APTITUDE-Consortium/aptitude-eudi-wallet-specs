@@ -12,6 +12,8 @@
 | 0.3     | 24-07-2026 | SD-JWT claim model aligned with the Passenger Ferry Boarding Credential JSON Schema. Withdrawn as the encoding by version 0.4.                                                                              |
 | 0.4     | 02-11-2026 | Replaces the SD-JWT encoding with an ISO/IEC 18013-5 mdoc. `docType` is `eu.europa.ec.eudi.aptitude.passenger_ferry_boarding.1`. The gate verifies the `DeviceResponse` offline.                            |
 | 0.5     | 23-11-2026 | `validUntil` includes a grace of at least 6 hours after the scheduled departure, set at issuance, so an offline gate can accept a delayed sailing. `PBP-IR-01` orders the itinerary by each port's UTC offset. |
+| 0.6     | 15-12-2026 | The PID requested at the gate uses mdoc `docType` `eu.europa.ec.eudi.pid.1`. The acceptance window runs from issuance until scheduled departure plus grace, and may span the days between booking and departure. |
+| 0.7     | 16-12-2026 | Issuance requires a PID presentation. `first_name` and `last_name` are unchanged copies of that PID's `given_name` and `family_name`, so the gate compares the same strings. |
 
 **Feedback:**
 
@@ -40,8 +42,9 @@
 
 ### 1.1 Document scope and purpose
 
-This Rulebook defines the **Passenger Ferry Boarding Credential**, a short-lived
-Electronic Attestation of Attributes for the European Digital Identity Wallet.
+This Rulebook defines the **Passenger Ferry Boarding Credential**, an
+itinerary-specific Electronic Attestation of Attributes for the European
+Digital Identity Wallet.
 
 The credential type identifier is:
 
@@ -69,11 +72,10 @@ The credential MAY be used to:
   conventional paper ticket or e-ticket: the presented ticket is checked for
   that sailing, without a live call to the ticketing backend.
 
-The names in this credential are the names on the ticket. They are not PID,
-and this credential is not a combined identity-and-boarding document. Where
-the gate must match the person to the ticket, this credential SHOULD be
-presented together with the minimum required PID attributes. That is a
-separate presentation.
+`first_name` and `last_name` are unchanged copies of the PID `given_name` and
+`family_name` presented at issuance, as specified in §4.1. This credential is
+not a PID. Where the gate matches identity, the reader compares those copies
+with the PID attributes named in §4.6. The PID remains a separate credential.
 
 The credential SHALL NOT be treated as:
 
@@ -157,8 +159,9 @@ For this Rulebook:
 - **Gate reader** means the mdoc reader at the passenger boarding gate. It
   performs ISO/IEC 18013-5 device engagement and device retrieval and decides
   whether the passenger may embark.
-- **PID** means Person Identification Data of type
-  `urn:eu.europa.ec.eudi:pid:1`.
+- **PID** means Person Identification Data in ISO/IEC mdoc form. Its `docType`
+  and namespace are `eu.europa.ec.eudi.pid.1`, as specified in [CIR (EU)
+  2026/1731], Section 4.1.
 
 ## 2 Attestation attributes and metadata
 
@@ -192,8 +195,8 @@ The issued credential SHALL use exactly one of these category values.
    credential without a live call to the ticketing system, as with a
    conventional paper ticket or e-ticket at a Greek ferry gate.
 4. **Minimum disclosure.** The data elements SHALL be limited to the sailing,
-   the ticketed name, the ticket identifier, the seat and, where booked, the
-   cabin.
+   the passenger name copied from the PID at issuance, the ticket identifier,
+   the seat and, where booked, the cabin.
 5. **No payment data.** The credential SHALL NOT carry a payment confirmation,
    card number or eReceipt.
 6. **Device binding.** The Mobile Security Object SHALL contain the Wallet
@@ -220,8 +223,8 @@ The issued credential SHALL use exactly one of these category values.
 | `arrival_date` | Scheduled arrival date at the arrival port. | date | `2026-06-15` |
 | `arrival_time` | Scheduled arrival time at the arrival port, local port time, `HH:MM` or `HH:MM:SS`. | string | `12:45` |
 | `arrival_port` | Arrival port identifier. UN/LOCODE is recommended. | string | `GRMLO` |
-| `first_name` | Given name of the passenger on the ticket. | string | `Nikos` |
-| `last_name` | Family name of the passenger on the ticket. | string | `Triantafyllou` |
+| `first_name` | Given name of the passenger. The issuer copies PID `given_name` at issuance. See §4.1. | string | `Nikos` |
+| `last_name` | Family name of the passenger. The issuer copies PID `family_name` at issuance. See §4.1. | string | `Triantafyllou` |
 | `ticket_let` | Ticket letter, class code or other operator classification. | string | `A` |
 | `ticket_number` | Ferry ticket number. | string | `000123456` |
 | `seat_type` | Seat or accommodation product. | string | `AIR_SEAT` |
@@ -243,9 +246,9 @@ on UTC+1 is a 40-minute crossing and SHALL be issued. A same-offset arrival
 of `06:00` after a departure of `07:30` on the same local date SHALL NOT be
 issued. The reader does not repeat this comparison.
 
-`first_name` and `last_name` are the names printed for this ticket. They are
-not PID claims. When the gate matches identity, it compares these values with
-PID `given_name` and `family_name` in a separate presentation.
+`first_name` and `last_name` are unchanged copies of the PID `given_name` and
+`family_name` presented at issuance. See §4.1. When the gate matches identity,
+it compares these values with the PID as specified in §4.6.
 
 Where free seating applies and no fixed seat is allocated, `seat_number` MAY
 contain an operator-defined placeholder, provided the issuer documents the
@@ -284,7 +287,7 @@ longer matches the gate where the passenger presents it.
 
 The credential SHALL NOT include:
 
-- PID attributes other than the ticketed name in `first_name` and `last_name`;
+- PID attributes other than `first_name` and `last_name`, which are copies of `given_name` and `family_name`;
 - a portrait or other biometric;
 - payment data; or
 - the Vehicle Ferry Boarding Credential.
@@ -342,7 +345,7 @@ on `validityInfo` and the disclosed itinerary elements.
 | `PBP-IR-04` | `docType` SHALL equal `eu.europa.ec.eudi.aptitude.passenger_ferry_boarding.1`. | Identifies this attestation type. | Reader. | Reader SHALL refuse any other `docType`. |
 | `PBP-IR-05` | `ticket_let` and `ticket_number` SHALL be non-empty. | The gate needs a ticket identifier. | Issuer, before signing. | Issuer SHALL NOT issue the mdoc. |
 | `PBP-IR-06` | Cabin elements SHALL be omitted when no cabin is allocated. | A seat-only ticket must not imply a cabin. | Issuer, before signing. | Issuer SHALL omit them. A reader SHOULD refuse a cabin element that contradicts a non-cabin `seat_type` where the operator defines that contradiction. |
-| `PBP-IR-07` | Where the gate matches identity, `first_name` and `last_name` SHOULD be compared with PID. | The person at the gate is the passenger on the ticket. | Reader, as a separate check from mdoc verification. | Reader SHOULD refuse embarkation when that match fails. |
+| `PBP-IR-07` | Where the gate matches identity, `first_name` SHALL equal PID `given_name` and `last_name` SHALL equal PID `family_name`. | Those fields were copied unchanged from the PID at issuance, so both sides are the same strings. | Reader, as a separate check from mdoc verification. | Reader SHOULD refuse embarkation when that match fails. |
 
 ## 3 Attestation encoding
 
@@ -552,7 +555,9 @@ ticket, shown inside the `docType` used on a `DeviceResponse` document.
 values, the certificate and the signature are placeholders. `validityInfo`
 dates use CBOR tag 0. Optional and cabin elements are absent from this
 example. A cabin booking adds those `IssuerSignedItem` values and their
-digests in the same namespace.
+digests in the same namespace. `validityInfo` in this example runs from
+issuance on 1 June 2026 to 13:30 on 15 June 2026, the scheduled 07:30
+departure plus the grace in §6.1.
 
 ```cbor-diag
 {
@@ -734,8 +739,13 @@ This version does not define a W3C VCDM representation.
 The Passenger Ferry Boarding Credential SHALL be issued only after:
 
 1. a passenger booking exists for one sailing;
-2. the ticketed name, ticket identifier and seat information are known; and
-3. the User has consented to receive the credential.
+2. the ticket identifier and seat information are known;
+3. the User has presented a PID, as defined in §1.5, disclosing `given_name`
+   and `family_name`; and
+4. the User has consented to receive the credential.
+
+The issuer SHALL set `first_name` to that `given_name` and `last_name` to
+that `family_name`. The issuer SHALL copy those strings unchanged.
 
 Issuance MAY happen at booking time. It does not require the passenger to be
 at the port.
@@ -806,8 +816,8 @@ booking backend for every boarding.
 
 The boarding context is the sailing this gate is operating: its departure
 port, date and time. Passenger matching, when policy requires it, is a
-comparison of the disclosed ticketed name with PID. It is not a field inside
-this mdoc.
+comparison of `first_name` and `last_name` with the PID, as specified in
+§4.6. It is not a field inside this mdoc.
 
 A minimal event MAY contain a pseudonymous credential reference (`id`), a
 timestamp, a result, a reason code and a reader identifier. It SHOULD NOT
@@ -819,13 +829,17 @@ the Mobile Security Object, or payment data.
 mdoc verification and identity matching are separate.
 
 When the gate matches the person to the ticket, the reader SHOULD request
-`first_name` and `last_name` from this credential and the minimum PID
-attributes needed for the comparison. The reader SHALL request only those
-attributes.
+`first_name` and `last_name` from this credential and `given_name` and
+`family_name` from a PID, as defined in §1.5. The reader SHALL request only
+those attributes. [RFC-05] allows both `mso_mdoc` documents in one proximity
+session.
+
+`first_name` and `last_name` were copied from a PID at issuance. The reader
+compares `first_name` with `given_name` and `last_name` with `family_name`
+for equality. The reader does not transliterate either side.
 
 This Rulebook does not define a cryptographic binding between this credential
-and PID. The gate compares the disclosed values. The names are not taken from
-a travel document at presentation time.
+and PID. The names are not read from a travel document at the gate.
 
 ### 4.7 Verifier obligations
 
@@ -901,16 +915,23 @@ operator merely because the same vendor operates both systems.
 
 ### 6.1 Validity period
 
-The credential SHALL be short-lived and limited to one itinerary.
+The credential SHALL be limited to one itinerary.
 
 `validityInfo.validFrom` SHOULD be no earlier than issuance. It MAY be the
 start of the boarding window where the operator wants the credential refused
-before that window.
+before that window. Issuance MAY be days before departure, so the span from
+`validFrom` to `validUntil` MAY cover that lead time.
 
 `validityInfo.validUntil` SHALL be the scheduled departure at the departure
 port plus a grace period of at least 6 hours. The operator MAY set a longer
 grace. The grace SHOULD NOT exceed 24 hours. The issuer writes it into
 `validUntil` before signing. A reader SHALL NOT add a grace period of its own.
+
+The example in §2.6 and §3.1.5 is issued at `2026-06-01T10:00:00+03:00` for a
+departure at `07:30` on `2026-06-15`. Its `validUntil`,
+`2026-06-15T13:30:00+03:00`, is that departure plus the 6-hour grace. A reader
+that can reach the issuer checks revocation and suspension as specified in
+§6.2 and §6.3.
 
 The 6-hour floor is what lets an offline gate accept a sailing that departs
 late. The disclosed `departure_date` and `departure_time` stay the scheduled
@@ -1022,3 +1043,5 @@ boarding-pass standard is adopted here.
 | [Topic 10] | ARF Annex 2, Topic 10 — Issuing a PID or attestation to a Wallet Unit |
 | [Topic 12] | ARF Annex 2, Topic 12 — Attestation Rulebooks |
 | [ETSI TS 119 472-1] | Electronic Attestation of Attributes; building blocks and general requirements |
+| [RFC-05] | APTITUDE RFC-05 Proximity Presentation Profile. ISO/IEC 18013-5 proximity presentation of one or more `mso_mdoc` attestations. |
+| [CIR (EU) 2026/1731] | Commission Implementing Regulation (EU) 2026/1731. Section 4.1 sets the ISO/IEC mdoc PID attestation type and namespace to `eu.europa.ec.eudi.pid.1`. |
