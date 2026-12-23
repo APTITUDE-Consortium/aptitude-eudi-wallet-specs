@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Professional Certification - business claims v0.1",
+  "description": "Full claims at issuance, not an envelope or partial presentation. Apply the rulebook for authority, validity, vocabulary, disclosure, subject matching and status.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "credential_type",
+    "subject",
+    "certification",
+    "awarding_body",
+    "awarded_on",
+    "scope",
+    "restrictions"
+  ],
+  "properties": {
+    "credential_type": {
+      "const": "professional_certification"
+    },
+    "subject": {
+      "$ref": "#/$defs/subject"
+    },
+    "certification": {
+      "$ref": "#/$defs/concept"
+    },
+    "awarding_body": {
+      "$ref": "#/$defs/organisation"
+    },
+    "certificate_number": {
+      "$ref": "#/$defs/text",
+      "description": "Optional reference assigned to the original award by the awarding body. Preserve the exact text, including leading zeroes. Use only with awarding_body.identifier for a justified lookup, never for subject matching or status."
+    },
+    "awarded_on": {
+      "$ref": "#/$defs/date"
+    },
+    "valid_until": {
+      "$ref": "#/$defs/date"
+    },
+    "scope": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/term"
+      }
+    },
+    "related_occupations": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/concept"
+      }
+    },
+    "restrictions": {
+      "$ref": "#/$defs/restrictions"
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160,
+      "pattern": "\\S",
+      "not": {
+        "pattern": "[\\u0000-\\u001F\\u007F-\\u009F]"
+      }
+    },
+    "code": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+      "not": {
+        "pattern": "[^A-Za-z0-9._-]"
+      }
+    },
+    "uri": {
+      "type": "string",
+      "format": "uri",
+      "maxLength": 240,
+      "pattern": "^(?:https?://[^\\s/?#@:]+(?:[/?#][^\\s]*)?|urn:[A-Za-z0-9][A-Za-z0-9-]*:[^\\s]+)$",
+      "not": {
+        "pattern": "[\\u0000-\\u001F\\u007F-\\u009F]"
+      }
+    },
+    "date": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 10,
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "given_name": {
+          "$ref": "#/$defs/text"
+        },
+        "family_name": {
+          "$ref": "#/$defs/text"
+        },
+        "birth_date": {
+          "$ref": "#/$defs/date",
+          "description": "Verified full date of birth. Required only for a use that specifies date matching, including the first-visit airport example. Not a unique identifier."
+        }
+      },
+      "anyOf": [
+        {
+          "properties": {
+            "given_name": true
+          },
+          "required": [
+            "given_name"
+          ]
+        },
+        {
+          "properties": {
+            "family_name": true
+          },
+          "required": [
+            "family_name"
+          ]
+        }
+      ]
+    },
+    "organisation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "identifier",
+        "name"
+      ],
+      "properties": {
+        "identifier": {
+          "$ref": "#/$defs/uri"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "concept": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scheme",
+        "code",
+        "name"
+      ],
+      "properties": {
+        "scheme": {
+          "$ref": "#/$defs/uri"
+        },
+        "code": {
+          "$ref": "#/$defs/code"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "term": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "name"
+      ],
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/code"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "restrictions": {
+      "type": "array",
+      "minItems": 0,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/term"
+      }
+    }
+  }
+}

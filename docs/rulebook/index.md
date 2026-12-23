@@ -27,4 +27,11 @@ This section contains the official attestation rulebooks for the APTITUDE projec
 | RB16 | Stadium Event Ticket | Attests the holder's right to enter a specific stadium event, verified at the entry gate via proximity presentation. |
 | RB17 | Mobile Vehicle Registration Delegation Credential | Delegated credential issued to a third party by the vehicle owner |
 
+## WP4 professional attestations — draft v0.1
+
+| Rulebook | Scope |
+| --- | --- |
+| [Professional Identity](wp4/professional-identity-rulebook.md) | Distinguishes professional registration or licensing from a certification of training or competence. |
+| [Professional Assignment Attestation](wp4/professional-assignment-rulebook.md) | Describes the work assigned, its scope, timing and conditions. The host decides access separately. |
+
 ![Rulebooks schema](/docs/img/RFC-Rulebooks-Diagram.png)

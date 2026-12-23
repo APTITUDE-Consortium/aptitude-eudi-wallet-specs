@@ -12,3 +12,13 @@ The RB05 v0.1 artefacts below accompany the [Biometric Profile Attestation draft
 | [RB05 synthetic CBOR diagnostic example](wp4/rb05-example-semantic.diag) | Textual CBOR representation of the same synthetic namespace values. |
 | Facial portrait, JPEG: [JSON](wp4/rb05-example-facial-portrait.json) · [CBOR diagnostic notation](wp4/rb05-example-facial-portrait.diag) | One synthetic image; the signed `image_format` is `image/jpeg`. |
 | Facial portrait, JPEG 2000: [JSON](wp4/rb05-example-facial-portrait-jp2.json) · [CBOR diagnostic notation](wp4/rb05-example-facial-portrait-jp2.diag) | Same reference type, one boxed JP2 image (`image/jp2`). Not a raw JPEG 2000 codestream or a complete passport data group. |
+
+## WP4 professional attestations — draft v0.1
+
+These JSON Schemas validate complete business claims before signing. They do not validate a signed credential or a partial disclosure. Appendix A of each rulebook contains the corresponding examples.
+
+| JSON Schema | Rulebook | Examples |
+| --- | --- | --- |
+| [Professional Standing](wp4/professional-standing.schema.json) | [Professional Identity](../rulebook/wp4/professional-identity-rulebook.md) | A.1–A.4 |
+| [Professional Certification](wp4/professional-certification.schema.json) | [Professional Identity](../rulebook/wp4/professional-identity-rulebook.md) | A.5–A.6 |
+| [Professional Assignment](wp4/professional-assignment.schema.json) | [Professional Assignment Attestation](../rulebook/wp4/professional-assignment-rulebook.md) | A.1–A.4 |
