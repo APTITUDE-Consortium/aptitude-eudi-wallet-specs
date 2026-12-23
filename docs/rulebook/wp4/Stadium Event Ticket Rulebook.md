@@ -5,6 +5,7 @@ Alexander de Vos, FastID B.V.
 Bernd Kegel, FastID B.V.
 
 Reviewers:
+
 - @msluparelli
 - @gfour
 - @zelenivska-kristine
@@ -18,31 +19,36 @@ Reviewers:
 ## 1 Introduction
 
 ### 1.1 Document scope and purpose
+
 This Rulebook defines the Stadium Event Ticket Attestation for use in the Aptitude consortium.
 The Stadium Event Ticket attestation proves that a person holds a valid admission right for a specific sports match, entertainment event, or other gathering during the specified validity period. It enables a relying party to verify access rights and ticket entitlement statuses, using the EUDI Wallet.
-The attestation is issued by an authoritative source, such as a sports club, venue operator, or ticketing platform. The holder is the one who possesses the ticket in their wallet. 
+The attestation is issued by an authoritative source, such as a sports club, venue operator, or ticketing platform. The holder is the one who possesses the ticket in their wallet.
 The attestation enables the holder to present proof of admission through an EUDI Wallet with selective disclosure, supporting both online and offline proximity presentation. It eliminates the need for paper tickets, static screenshots, or manual barcode scanning.
 The attestation will also support additional entitlements and can be linked to credentials like student cards, municipal social cards or city passes. Which could allow the user to gain discounts or other benefits.Once verified, the issued Stadium Event Ticket carries the entitlement status directly, ensuring that no raw ID document, student card or civil identity attributes are exposed.
 
 ### 1.2 Document structure
+
 This Rulebook is structured as follows:
 Chapter 2 describes the attestation attributes and metadata in an encoding-independent manner.  
-Chapter 3 specifies how the attestation attributes and metadata are encoded in case the attestation complies with [ISO/IEC 18013-5] and/or [SD-JWT VC] and/or [W3C VCDM v2.0].   
+Chapter 3 specifies how the attestation attributes and metadata are encoded in case the attestation complies with [ISO/IEC 18013-5] and/or [SD-JWT VC] and/or [W3C VCDM v2.0].  
 Chapter 4 specifies attestation usage.  
 Chapter 5 defines how trust anchors for attestation verification can be obtained.  
 Chapter 6 defines attestation revocation mechanisms.  
 Chapter 7 provides compliance information.  
 
 ### 1.3 Key words
+
 This document uses the capitalised key words 'SHALL', 'SHOULD' and 'MAY' as specified in [RFC 2119], i.e., to indicate requirements, recommendations and options specified in this document.
 In addition, 'must' (non-capitalised) is used to indicate an external constraint, i.e., a requirement that is not mandated by this document, but, for instance, by an external document. The word 'can' indicates a capability, whereas other words, such as 'will', and 'is' or 'are' are intended as statements of fact.
 
 ## 2 Attestation attributes and metadata
 
 ### 2.1 Introduction
+
 This document defines the Stadium Event Ticket attestation, which is a non-qualified EAA.
 
 ### 2.2 Mandatory attributes
+
 | Data Identifier | Definition | Data type | Example value |
 |---|---|---|---|
 | attestation_legal_category | Indicates the legal category of the attestation. | string | non-qualified-EAA |
@@ -56,6 +62,7 @@ This document defines the Stadium Event Ticket attestation, which is a non-quali
 | validUntil | Latest ISO 8601 timestamp the credential remains valid for entry. | string | 2026-11-01T17:30:00Z |
 
 ### 2.3 Optional attributes
+
 | Data Identifier | Definition | Data type | Example value |
 |---|---|---|---|
 | ticketCategory | Ticket Category | string | Student Discount |
@@ -65,6 +72,7 @@ This document defines the Stadium Event Ticket attestation, which is a non-quali
 | age_over_NN | Proves whether the ticket holder is at least NN years old, where NN is an issuer-defined two-digit age threshold (e.g., 08, 13, 17, 18). | boolean | true |
 
 ### 2.4 Conditional attributes
+
 | Data Identifier | Definition | Data type | Example value |
 |---|---|---|---|
 | ticketCategory | SHALL be included when tariff-based entry rules or restricted access zones apply. | string | Student Discount |
@@ -73,6 +81,7 @@ This document defines the Stadium Event Ticket attestation, which is a non-quali
 | age_over_NN | SHALL be included when the match/event enforces an age restriction for age NN. | boolean | true |
 
 ### 2.5 Mandatory metadata
+
 | Data Identifier | Definition | Data type | Example value |
 |---|---|---|---|
 | iss | Issuer identifier URI (domain or identifier of the ticket issuer). | string | fastid-stadium-nec |
@@ -82,6 +91,7 @@ This document defines the Stadium Event Ticket attestation, which is a non-quali
 | docType | Document type identifier for ISO/IEC 18013-5 mdoc format. | string | org.iso.23220.ticket.stadium.1 |
 
 ### 2.6 Optional metadata
+
 | Data Identifier | Definition | Data type | Example value |
 |---|---|---|---|
 | nbf | Unix timestamp before which the credential MUST NOT be accepted. | integer | 1793534400 |
@@ -91,6 +101,7 @@ This document defines the Stadium Event Ticket attestation, which is a non-quali
 | cryptographically_bound_to | Identifier of another attestation type to which this credential is bound. | string | pid-1 |
 
 ### 2.7 Conditional metadata
+
 | Data Identifier | Definition | Data type | Example value |
 |---|---|---|---|
 | status | SHALL be included if the issuer supports status list revocation. | object | idx: 889012, uri: fastid-status-stadium-2026 |
@@ -100,6 +111,7 @@ This document defines the Stadium Event Ticket attestation, which is a non-quali
 ### 2.8 Structured object definitions
 
 #### `seating`
+
 | Field | Definition | Data type | Requirement | Example value |
 |---|---|---|---|---|
 | section | Stadium stand, block, or section identifier. | string | Mandatory | Vak M |
@@ -107,6 +119,7 @@ This document defines the Stadium Event Ticket attestation, which is a non-quali
 | seat | Seat identifier within the row (alphanumeric supported). | string | Conditional (SHALL be included for assigned-seat venues) | 88 |
 
 #### `holderBindingKey`
+
 Encoded as a **JWK** (RFC 7517, inside `cnf.jwk`) for SD-JWT VC or a **COSE_Key** (RFC 9052, inside `deviceKeyInfo.deviceKey`) for ISO/IEC 18013-5 mdoc. For elliptic curve (EC) keys:
 
 | Field | Definition | Data type | Requirement | Example value |
@@ -117,20 +130,23 @@ Encoded as a **JWK** (RFC 7517, inside `cnf.jwk`) for SD-JWT VC or a **COSE_Key*
 | y | Base64url-encoded Y coordinate of the public key. | string | Mandatory | x_FEzRu9m36HLN_tue659LNpXW6pCyStikYjKIWI5a0 |
 
 #### `status`
+
 Follows the OAuth 2.0 Token Status List structure (`status.status_list`):
 
 | Field | Definition | Data type | Requirement | Example value |
 |---|---|---|---|---|
 | status_list | Container object holding the status list reference. | object | Mandatory | — |
 | status_list.idx | Non-negative index of the credential in the status list. | integer | Mandatory | 889012 |
-| status_list.uri | URI referencing the status list token. | string | Mandatory | https://status.fastid.nl/stadium-2026 |
+| status_list.uri | URI referencing the status list token. | string | Mandatory | <https://status.fastid.nl/stadium-2026> |
 
 ## 3 Attestation encoding
 
 ### 3.1 ISO/IEC 18013-5-compliant encoding
+
 For proximity presentation at stadium turnstiles, the attestation SHALL be issued in ISO/IEC 18013-5 mdoc format.
 Document type: org.iso.23220.ticket.stadium.1
 Encoding parameters:
+
 - tstr, uint, bstr, bool and tdate are CDDL representation types defined in [RFC 8610].
 - All attributes having encoding type tstr SHALL have a maximum length of 150 characters.
 - Dates are represented as tdate formatted in ISO 8601 UTC.
@@ -171,6 +187,7 @@ Metadata and key binding mapping (MSO / namespace):
 *(Note: `vct` applies only to SD-JWT VC and is not encoded in ISO/IEC 18013-5 mdoc.)*
 
 ### 3.2 SD-JWT VC-based encoding
+
 The attestation SHALL also be encodable as an SD-JWT VC for online requests and status checks, compliant with HAIP profile.
 Verifiable Credential Type: `urn:aptitude:stadium_event_ticket:1`
 Standard and Public Claims:
@@ -209,6 +226,7 @@ Private Claims Specific to Stadium Event Ticket:
 | cryptographically_bound_to | cryptographically_bound_to | string | Bound attestation type identifier | MUST NOT |
 
 Example JWT claim set representation:
+
 ```json
 {
   "iss": "fastid-stadium-nec",
@@ -240,31 +258,40 @@ Example JWT claim set representation:
   }
 }
 ```
+
 ### 3.3 W3C Verifiable Credentials Data Model-based encoding
+
 W3C VCDM encoding is not specified in this version of the Rulebook.
 
 ## 4 Attestation usage
+
 This attestation is intended for stadium entry and venue access within the EUDI Wallet ecosystem.
 Key requirements:
+
 - PID Request: Relying Parties SHALL NOT request Person Identification Data (PID) during gate entry. Civil identity is decoupled from ticket presentation to protect privacy and maintain throughput. Where named-entry policies apply, PID verification is performed once by the issuer at ticket issuance time, not at the gate.
 - Device Binding: The credential SHOULD be cryptographically bound to the Wallet Unit's device key (`holderBindingKey`) to prevent ticket cloning, screenshot sharing, or unauthorized resale. When PID binding (`cryptographically_bound_to`) was established at issuance, gate verification relies solely on proof of possession of the bound Wallet Unit device key rather than re-presenting the PID.
 - Presentation Protocol: Proximity gate presentation SHALL use ISO/IEC 18013-5 (QR/NFC engagement over BLE, in line with RFC05). Online/remote presentation (e.g., via dynamic QR code) SHALL use OpenID4VP 1.0.
 
 ## 5 Trust anchors
+
 To verify a Stadium Event Ticket Attestation, Relying Party turnstiles obtain the issuer's public key from the Trusted Issuer List  established under APTITUDE WP2 / WP4 governance.
 Verification steps:
+
 - Turnstile reader receives the presented mdoc or SD-JWT VC through BLE/QR.
 - Verifier extracts the iss identifier and looks up the issuer certificate on the Trusted Issuer List.
 - Verifier verifies the digital signature over the credential payload using the issuer's public key.
 - Verifier confirms that the issuer is authorized to issue credentials of type `urn:aptitude:stadium_event_ticket:1`.
 
 ## 6 Revocation
+
 Revocation follows the OAuth 2.0 Token Status List specification (read-only for verifiers):
+
 - The ticket issuer maintains a status list indicating whether a ticket index is valid or revoked/cancelled (e.g., due to refund, reissue, or fraud).
 - Turnstiles periodically fetch and cache the status list to support offline local revocation checks.
 - Gate redemption and real-time anti-passback (preventing re-entry) are out of scope of the Status Provider and are handled by the venue's access-control / ticketing system using `ticketIdentifier`.
 
 ## 7 Compliance
+
 This Rulebook complies with the European Digital Identity Framework (Regulation (EU) 2024/1183) for non-qualified Electronic Attestation of Attributes. It adheres to ARF Annex 2 Topic 12 (Attestation Rulebooks), Topic 7 (Revocation), and Topic 10 (Issuance). Data processing complies with GDPR Article 5(1)(c) data minimisation requirements.
 
 ## 8 References
