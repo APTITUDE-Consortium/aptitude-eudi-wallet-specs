@@ -1,0 +1,22 @@
+{
+  "docType": "org.example.aptitude.biometric-profile.1",
+  "nameSpaces": {
+    "org.iso.23220.1": {
+      "family_name": "Durand",
+      "given_name": "Camille",
+      "document_number": "BPA-4FJ8-T2RC-6K9N",
+      "issue_date": "2026-09-03",
+      "expiry_date": "2026-10-02",
+      "issuing_authority_unicode": "Example Issuer SAS"
+    },
+    "org.example.aptitude.biometric-profile.1": {
+      "biometric_reference": {
+        "modality": "face",
+        "verification_mode": "one_to_one",
+        "reference_type": "facial_portrait",
+        "image_format": "image/jpeg",
+        "payload": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAsICAoIBwsKCQoNDAsNERwSEQ8PESIZGhQcKSQrKigkJyctMkA3LTA9MCcnOEw5PUNFSElIKzZPVU5GVEBHSEX/wAALCAAgACABAREA/8QAGAAAAwEBAAAAAAAAAAAAAAAAAAIGBQf/xAAqEAABAwIEBQQDAQAAAAAAAAABAgMRBAUGEiFBABMUFTEHFjJRIkLBYf/aAAgBAQAAPwDqF1utNZ6I1NUVEFQQ222nMt1Z+KEJ3Ufr+cTracYX3lVIqabD9KtGZLIa6h+TEBeYADc6QRMET4HE4wsXNqTU02IKVCMymS1078iZCMoIOx1kmIAnzRWq6014ohU0pUAFFDjbicq2lj5IWnZQ+v5xOpb776i1AqmW10tiYQGUrMnnOwrmARsBGpMEAjXxoWr3H7kundOm7Rp0mSM3+Rv4nNm3jLpwXX3H7ktfa+m7Rr1eeM3+zv4jLl3nNpxnqb7F6i04pWW0Ut9YWHkoMHnNSrmERuDGhEkknXyJc7F6i1Bqnm0Ut9YQWVLEHnNQnlgzuDOoEkgDXy7eJnMNpNHitT2ZCjy7mliWagEkpEIH4riQUx+syZHA5iZzEiRR4UU9mWocy5qYhmnAIKhCx+S4gBMftMiDwinO++otOaV5tdLYmFl5SBJ5zsp5ZM7AToDBBB18UV1tVNeKI01UFABQW242rKtpY+K0K2UPv+cTrasYWLlUwpqbEFKhGVLwd6d+REFeYkHcaSTEkz5HFYwvvNpjTU2H6VaMqni71D8mZKMpAGw1giZBnxRWq1U1nohTUoUQVFbjjisy3Vn5LWrdR+/5x//Z"
+      }
+    }
+  }
+}
