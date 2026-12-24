@@ -2,6 +2,17 @@
 
 This section contains candidate schema definitions for the APTITUDE pilot. Their review status, scope and constraints are defined by the corresponding rulebook; publication here does not imply approval or production readiness.
 
+## WP4 Professional Identity — draft v0.1
+
+These JSON Schemas validate complete claims before signing, not signed credentials or partial disclosures. Appendix A of the rulebook contains the examples.
+
+| JSON Schema | Rulebook | Examples |
+| --- | --- | --- |
+| [Professional Standing](wp4/professional-standing.schema.json) | [Professional Identity](../rulebook/wp4/professional-identity-rulebook.md) | A.1–A.4 |
+| [Professional Certification](wp4/professional-certification.schema.json) | [Professional Identity](../rulebook/wp4/professional-identity-rulebook.md) | A.5–A.6 |
+
+## RB05 Biometric Profile — draft v0.1
+
 The RB05 v0.1 artefacts below accompany the [Biometric Profile Attestation draft rulebook](../rulebook/wp4/RB05_BIOMETRIC_PROFILE_RULEBOOK_v0.1.md). They describe the complete set of namespace values, not a signed mdoc or a selectively disclosed presentation. The examples use synthetic identities and test data only.
 
 | Document | Description |

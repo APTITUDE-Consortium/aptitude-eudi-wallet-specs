@@ -9,6 +9,8 @@ This section contains the official attestation rulebooks for the APTITUDE projec
 
 ## Candidate rulebooks
 
+The WP4 [Professional Identity rulebook](wp4/professional-identity-rulebook.md) (draft v0.1) distinguishes professional registration or licensing from certification of training or competence.
+
 | ID | Attestation Name | Description |
 | --- | --- | --- |
 | RB03 | Digital Boarding Pass (air) | Attests the traveller's entitlement to board a specific flight, used at check-in, baggage drop, security, and boarding gate |
