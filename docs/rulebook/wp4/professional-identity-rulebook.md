@@ -552,7 +552,7 @@ Ari has a single recorded name. The award confirms completion only. It does not 
 
 ### A.6 Airport example: technician certification
 
-Lina’s certificate covers installation and isolated tests, not live activation. She can use it with another client. See [Professional Assignment, Appendix A.4](professional-assignment-rulebook.md#a4-airport-example-installation-and-testing) for the assignment and the airport’s checks.
+Lina’s certificate covers installation and isolated tests, not live activation. She can use it with another client. Her assignment describes the work requested at the airport. The airport checks access separately.
 
 **Display.** The academy’s catalogue identifies the qualification by `https://skills.example.org/v1` and `BG-TECH`. For French, the application can display the approved label “Technicien en portiques d’embarquement biométriques”. Without that translation it displays the signed “Biometric boarding gate technician”. The code does not change.
 
