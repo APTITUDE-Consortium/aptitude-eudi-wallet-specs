@@ -60,7 +60,7 @@ booking and check-in conforms to this Rulebook.
 The credential is not a PID and SHALL NOT duplicate the traveller's full identity.
 A minimal guest name MAY be included so that the voucher can be matched to the
 reservation. Identity attributes needed for legal hotel registration SHALL be
-requested separately from PID (`urn:eu.europa.ec.eudi:pid:1`) according to the
+requested separately from PID (`urn:eudi:pid:1`) according to the
 applicable jurisdiction and hotel policy.
 
 Where the guest optionally requests accessibility-related assistance (for example
@@ -139,7 +139,7 @@ target hotel (`property.id`), in the scheme named by `property.idScheme`.
 wallet presentation is used for booking retrieval or check-in.
 - **Digital Room Key** means the mdoc whose `docType` is
 `eu.europa.ec.eudi.aptitude.room_key.1`, defined in the Digital Room Key Rulebook.
-- **PID** means Person Identification Data of type `urn:eu.europa.ec.eudi:pid:1`.
+- **PID** means Person Identification Data of type `urn:eudi:pid:1`.
 
 ## 2 Attestation attributes and metadata
 
@@ -479,7 +479,7 @@ The verifier SHOULD request:
 #### 4.3.2 PID
 
 PID claims SHALL be requested separately from this voucher, using
-`vct` `urn:eu.europa.ec.eudi:pid:1` (`dc+sd-jwt`), and only according to hotel,
+`vct` `urn:eudi:pid:1` (`dc+sd-jwt`), and only according to hotel,
 jurisdictional and pilot requirements.
 
 The issued PID claim set used in the hospitality pilot includes:
@@ -762,7 +762,7 @@ The Rulebook enforces:
   `guest` optional as specified in §2.3;
 2. `vct` `urn:eu:aptitude:booking:reference:1` and Wallet display name **Accommodation Voucher**;
 3. separation of the voucher from PID
-  (`urn:eu.europa.ec.eudi:pid:1`);
+  (`urn:eudi:pid:1`);
 4. optional, separate European Disability Card presentation for hospitality
   assistance;
 5. separate handling of legal hotel-registration data;

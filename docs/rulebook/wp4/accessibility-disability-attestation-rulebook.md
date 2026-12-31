@@ -125,7 +125,7 @@ For this Rulebook:
   education or other organisation acting as Relying Party.
 - **Accommodation Voucher** means the hotel-booking attestation of type
   `booking_reference_credential`.
-- **PID** means Person Identification Data of type `urn:eu.europa.ec.eudi:pid:1`.
+- **PID** means Person Identification Data of type `urn:eudi:pid:1`.
 - **IT-Wallet / Documenti su IO** means the official Italian national wallet
   programme whose European Disability Card technical model is the basis of this
   Rulebook. APTITUDE uses that model with mock data for the pilot.
@@ -226,20 +226,20 @@ the set in section 2.2. Registered JWT and SD-JWT encoding metadata such as
 are defined in sections 2.5–2.7 and mapped in Chapter 3.
 
 PID remains a separate credential. Where stronger identity matching is required,
-the Relying Party SHALL request PID (`urn:eu.europa.ec.eudi:pid:1`) rather than
+the Relying Party SHALL request PID (`urn:eudi:pid:1`) rather than
 extending this card.
 
 ### 2.4 Conditional attributes
 
 | **Data Identifier**          | **Definition**                                                                 | **Data type** | **Example value**             |
 | ---------------------------- | ------------------------------------------------------------------------------ | ------------- | ----------------------------- |
-| `cryptographically_bound_to` | Attestation type to which this credential is cryptographically bound. Present where formal binding to PID is required beyond `cnf`. | string        | `urn:eu.europa.ec.eudi:pid:1` |
+| `cryptographically_bound_to` | Attestation type to which this credential is cryptographically bound. Present where formal binding to PID is required beyond `cnf`. | string        | `urn:eudi:pid:1` |
 
 Where `cryptographically_bound_to` is present, its value SHOULD identify the PID type
 used to bind the holder to the attestation:
 
 ```text
-urn:eu.europa.ec.eudi:pid:1
+urn:eudi:pid:1
 ```
 
 Holder key binding is primarily expressed through
@@ -570,7 +570,7 @@ A verifier or booking portal MAY request:
 
 Presentation at hotel check-in is **optional** and occurs after or together with
 the Accommodation Voucher (`booking_reference_credential`) and PID
-(`urn:eu.europa.ec.eudi:pid:1`).
+(`urn:eudi:pid:1`).
 
 A hotel SHOULD primarily request:
 
